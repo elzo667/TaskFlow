@@ -23,6 +23,9 @@ public class ConsoleTaskFlow {
     private static final String CHOIX_A_FAIRE = "7";
     private static final String CHOIX_RECHERCHER = "8";
     private static final String CHOIX_QUITTER = "0";
+    private static final String CHOIX_DEFINIR_ECHEANCE = "1";
+    private static final String CHOIX_RETIRER_ECHEANCE = "2";
+    private static final String CHOIX_ANNULER_ECHEANCE = "0";
 
     private final StockageTaches stockage = new StockageTaches();
     private final SaisieConsole entree = new SaisieConsole();
@@ -222,15 +225,15 @@ public class ConsoleTaskFlow {
         System.out.println("\nTâche : " + tache.getTitre());
         System.out.println("Échéance actuelle : " + tache.getEcheanceTexte());
         System.out.println();
-        System.out.println("1. Définir ou modifier l'échéance");
-        System.out.println("2. Retirer l'échéance");
-        System.out.println("0. Annuler");
+        System.out.println(CHOIX_DEFINIR_ECHEANCE + ". Définir ou modifier l'échéance");
+        System.out.println(CHOIX_RETIRER_ECHEANCE + ". Retirer l'échéance");
+        System.out.println(CHOIX_ANNULER_ECHEANCE + ". Annuler");
         System.out.println();
         String choix = entree.lire("Votre choix : ").trim();
         switch (choix) {
-            case "1": definirEcheance(tache); break;
-            case "2": retirerEcheance(tache); break;
-            case "0": System.out.println("\nOpération annulée."); break;
+            case CHOIX_DEFINIR_ECHEANCE: definirEcheance(tache); break;
+            case CHOIX_RETIRER_ECHEANCE: retirerEcheance(tache); break;
+            case CHOIX_ANNULER_ECHEANCE: System.out.println("\nOpération annulée."); break;
             default: System.out.println("\nChoix invalide. Aucune modification.");
                 LOG.warn("Saisie invalide refusée : choix de l'échéance");
         }
