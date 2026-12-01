@@ -121,11 +121,7 @@ public class ConsoleTaskFlow {
 
         Tache tache = gestion.ajouter(titre, priorite, echeance);
         System.out.println("\nTâche ajoutée avec succès.\n");
-        System.out.println("Identifiant : " + tache.getId());
-        System.out.println("Titre       : " + tache.getTitre());
-        System.out.println("Priorité    : " + tache.getPriorite().getLibelle());
-        System.out.println("Échéance    : " + tache.getEcheanceTexte());
-        System.out.println("Statut      : " + tache.getStatut().getLibelle());
+        affichage.afficherDetail(tache);
     }
 
     private void annulerAjout() {
