@@ -11,6 +11,7 @@ L'application démarre avec une liste vide.
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -39,6 +40,7 @@ Statut      : À faire
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -67,6 +69,7 @@ Statut      : À faire
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -86,6 +89,7 @@ Nombre de tâches : 2
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 

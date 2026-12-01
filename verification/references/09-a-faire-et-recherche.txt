@@ -11,6 +11,7 @@ L'application démarre avec une liste vide.
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -24,6 +25,7 @@ Aucune tâche à afficher.
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -37,6 +39,7 @@ Aucune tâche à afficher.
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -65,6 +68,7 @@ Statut      : À faire
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -93,6 +97,7 @@ Statut      : À faire
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -121,6 +126,7 @@ Statut      : À faire
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -141,6 +147,7 @@ Nombre de tâches à faire : 3
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -163,6 +170,7 @@ Nombre de résultats : 2
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -185,6 +193,7 @@ Nombre de résultats : 2
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -201,6 +210,7 @@ Le mot à rechercher ne peut pas être vide.
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -217,6 +227,7 @@ Aucune tâche ne contient « imprimante » dans son titre.
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -238,6 +249,7 @@ Nombre de résultats : 1
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -254,6 +266,7 @@ La tâche « Appeler le client » est maintenant terminée.
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -273,6 +286,7 @@ Nombre de tâches à faire : 2
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -289,6 +303,7 @@ La tâche « Vérifier le Serveur » est maintenant terminée.
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -305,6 +320,7 @@ La tâche « Redémarrer le serveur mail » est maintenant terminée.
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -318,6 +334,7 @@ Aucune tâche à faire. Toutes les tâches sont terminées.
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -334,6 +351,7 @@ Aucune tâche ne porte l'identifiant 0.
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
