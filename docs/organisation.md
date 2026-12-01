@@ -152,3 +152,67 @@ Un élément bloqué reste dans sa colonne avec le label "bloqué" et un comment
 | Elhadji N Diagne | Création du backlog (US-01 à US-16, T-01 à T-07). Structure du code et récits US-01 à US-16. Coordination et fusion des PR. | [#2](https://github.com/elzo667/TaskFlow/issues/2) à [#24](https://github.com/elzo667/TaskFlow/issues/24) | [#25](https://github.com/elzo667/TaskFlow/pull/25), [#26](https://github.com/elzo667/TaskFlow/pull/26) | Aucune revue formelle. A fusionné [#28](https://github.com/elzo667/TaskFlow/pull/28) et [#30](https://github.com/elzo667/TaskFlow/pull/30) |
 | Laeticia Hammi | Revue de la PR #26 et signalement de deux anomalies. Correction des priorités 1, 2, 3. Correction de la saisie du titre et de la fin d'entrée. README, tableau de vérification (12 scénarios et données de test), ce document. | [#27](https://github.com/elzo667/TaskFlow/issues/27), [#29](https://github.com/elzo667/TaskFlow/issues/29), [#20](https://github.com/elzo667/TaskFlow/issues/20), [#23](https://github.com/elzo667/TaskFlow/issues/23), [#24](https://github.com/elzo667/TaskFlow/issues/24) | [#28](https://github.com/elzo667/TaskFlow/pull/28), [#30](https://github.com/elzo667/TaskFlow/pull/30), [#31](https://github.com/elzo667/TaskFlow/pull/31), [#32](https://github.com/elzo667/TaskFlow/pull/32) | Commentaire de revue sur [#26](https://github.com/elzo667/TaskFlow/pull/26). Revue approuvée de [#41](https://github.com/elzo667/TaskFlow/pull/41) (US-19), puis fusion |
 | Jael Mulamba Ilunga | Règles de contribution et .gitignore (T-01). Tableau GitHub Projects avec ses colonnes et ses champs (T-04). Définition de terminé précisée et modèle de pull request (T-05). Récits US-18 (afficher seulement les tâches à faire) et US-19 (rechercher une tâche par un mot du titre). | [#18](https://github.com/elzo667/TaskFlow/issues/18), [#21](https://github.com/elzo667/TaskFlow/issues/21), [#22](https://github.com/elzo667/TaskFlow/issues/22), [#38](https://github.com/elzo667/TaskFlow/issues/38), [#39](https://github.com/elzo667/TaskFlow/issues/39) | [#34](https://github.com/elzo667/TaskFlow/pull/34), [#35](https://github.com/elzo667/TaskFlow/pull/35), [#36](https://github.com/elzo667/TaskFlow/pull/36), [#40](https://github.com/elzo667/TaskFlow/pull/40), [#41](https://github.com/elzo667/TaskFlow/pull/41) | |
+
+---
+
+# Mini-projet 2 — version 1.1.0
+
+## Objectif
+
+Livrer TaskFlow 1.1.0 : un code assaini sans changement de comportement (volet A), une construction Maven identique pour tous (volet B), le journal et l'export Excel (volet C), un JAR exécutable publié dans une release GitHub (volet D). Le processus reste celui du mini-projet 1 : une Issue, une branche, une pull request fusionnée dans `main`.
+
+## Backlog du mini-projet 2
+
+| Élément | Type | Issue | Réalisé dans |
+|---|---|---|---|
+| Filet de sécurité : scénarios rejouables et références v1.0.0 | Technique | [#44](https://github.com/elzo667/TaskFlow/issues/44) | [#58](https://github.com/elzo667/TaskFlow/pull/58), [#59](https://github.com/elzo667/TaskFlow/pull/59) |
+| R1 – Code dupliqué : tableau des tâches | Refactoring | [#45](https://github.com/elzo667/TaskFlow/issues/45) | [#64](https://github.com/elzo667/TaskFlow/pull/64) |
+| R2 – Valeurs magiques | Refactoring | [#46](https://github.com/elzo667/TaskFlow/issues/46) | [#61](https://github.com/elzo667/TaskFlow/pull/61) |
+| R3 – Méthodes trop longues | Refactoring | [#47](https://github.com/elzo667/TaskFlow/issues/47) | [#63](https://github.com/elzo667/TaskFlow/pull/63) |
+| R4 – Recherche d'une tâche dupliquée | Refactoring | [#48](https://github.com/elzo667/TaskFlow/issues/48) | [#62](https://github.com/elzo667/TaskFlow/pull/62) |
+| R5 – Classe trop chargée | Refactoring | [#49](https://github.com/elzo667/TaskFlow/issues/49) | [#64](https://github.com/elzo667/TaskFlow/pull/64) |
+| R6 – Noms mystérieux et indices magiques | Refactoring | [#43](https://github.com/elzo667/TaskFlow/issues/43) | [#60](https://github.com/elzo667/TaskFlow/pull/60) |
+| R7 – Nom, valeurs magiques, duplication restants dans la console | Refactoring | [#67](https://github.com/elzo667/TaskFlow/issues/67) | [#68](https://github.com/elzo667/TaskFlow/pull/68) |
+| Passer à Maven | Technique | [#50](https://github.com/elzo667/TaskFlow/issues/50) | [#65](https://github.com/elzo667/TaskFlow/pull/65) |
+| Journalisation SLF4J et Logback | Technique | [#51](https://github.com/elzo667/TaskFlow/issues/51) | [#66](https://github.com/elzo667/TaskFlow/pull/66) |
+| US : exporter les tâches dans un fichier Excel | Récit utilisateur | [#52](https://github.com/elzo667/TaskFlow/issues/52) | [#71](https://github.com/elzo667/TaskFlow/pull/71) |
+| US : message clair si l'export échoue | Récit utilisateur | [#53](https://github.com/elzo667/TaskFlow/issues/53) | [#71](https://github.com/elzo667/TaskFlow/pull/71) |
+| Rediriger Log4j vers SLF4J | Technique | [#54](https://github.com/elzo667/TaskFlow/issues/54) | [#72](https://github.com/elzo667/TaskFlow/pull/72) |
+| JAR exécutable avec toutes ses dépendances | Technique | [#55](https://github.com/elzo667/TaskFlow/issues/55) | [#69](https://github.com/elzo667/TaskFlow/pull/69) |
+| Livrer la version 1.1.0 (version, tag, release) | Technique | [#56](https://github.com/elzo667/TaskFlow/issues/56) | en cours |
+| Documentation du mini-projet 2 | Documentation | [#57](https://github.com/elzo667/TaskFlow/issues/57) | [#70](https://github.com/elzo667/TaskFlow/pull/70) et cette PR |
+
+Le diagnostic complet des mauvaises odeurs est dans [refactoring.md](refactoring.md) ; la construction et les dépendances dans [build.md](build.md) ; les vérifications dans [verification.md](verification.md).
+
+### Critères d'acceptation des récits
+
+**US « exporter les tâches dans un fichier Excel » (#52)** : une ligne d'en-tête (identifiant, titre, priorité, échéance, statut) puis une ligne par tâche ; une tâche sans échéance produit une cellule vide ; le nom du fichier est saisi, sinon `export-taches.xlsx` dans le dossier courant ; liste vide : classeur avec l'en-tête seul et message explicite ; le succès est annoncé avec le nom du fichier.
+
+**US « message clair si l'export échoue » (#53)** : dossier inexistant ou fichier ouvert dans Excel : message d'erreur clair ; l'échec est journalisé en ERROR avec l'exception ; aucun message de réussite.
+
+## Déroulement
+
+1. **Filet de sécurité et refactorings** (2026-11-24 et 25) : étiquette `v1.0.0`, scénarios rejouables, puis R6, R2, R4, R3, R5 (avec R1), chacun suivi d'un rejeu à 13/13.
+2. **Maven et journal** (2026-11-25) : sources déplacées avec `git mv`, `pom.xml`, wrapper, puis Logback.
+3. **R7, artefact et export** (2026-12-01) : R7, JAR exécutable, export Excel, pont Log4j, documentation, puis livraison 1.1.0.
+
+## Ajustements
+
+| Constat | Décision |
+|---|---|
+| Après R1 à R6, des noms d'une lettre, des valeurs magiques et une duplication restaient dans `ConsoleTaskFlow`. | Ajout de R7 au backlog, réalisé par petits pas avec un rejeu après chaque commit. |
+| Les Issues R2, R3 et R6 indiquaient pour `StockageTaches` des lignes au-delà de la fin du fichier au tag `v1.0.0`. | Emplacements vérifiés sur le tag et corrigés dans [refactoring.md](refactoring.md). |
+| L'ajout de l'option 9 au menu change la sortie de 9 scénarios, et le scénario 08 utilisait `9` comme choix invalide. | La mise à jour des références est faite dans la PR de la fonctionnalité (#71) et non dans une PR de refactoring ; le scénario 08 utilise `99`, vérifié sur le code `v1.0.0`. |
+| Le premier essai d'export a affiché un message Log4j dans la console. | Problème traité dans sa propre Issue (#54) et sa propre PR (#72), expliqué dans [build.md](build.md). |
+| La PR #68 a d'abord été créée avec le modèle vide. | Description complétée (« Aucun changement de comportement », scénarios rejoués) et Issue #67 fermée avec un lien vers la PR. |
+| L'export Excel et la redirection Log4j, assignés à Jael, n'avaient pas commencé le 2026-12-01. | Réalisés par Laeticia Hammi le 2026-12-01, à sa demande, pour tenir l'échéance. |
+
+## Contributions au mini-projet 2
+
+État au 2026-12-01, d'après les Issues et les pull requests.
+
+| Membre | Réalisé | Issues | Pull requests |
+|---|---|---|---|
+| Elhadji N Diagne | Diagnostic R1 à R6. Étiquette `v1.0.0`, scénarios rejouables et `rejouer.sh`. Refactorings R1 à R6. Passage à Maven (structure, `pom.xml`, wrapper). Journalisation SLF4J et Logback. | [#43](https://github.com/elzo667/TaskFlow/issues/43), [#45](https://github.com/elzo667/TaskFlow/issues/45) à [#51](https://github.com/elzo667/TaskFlow/issues/51) | [#58](https://github.com/elzo667/TaskFlow/pull/58) à [#66](https://github.com/elzo667/TaskFlow/pull/66) |
+| Laeticia Hammi | Diagnostic et refactoring R7. JAR exécutable (maven-shade-plugin). Export Excel avec Apache POI. Pont Log4j vers SLF4J. `docs/refactoring.md`, `docs/build.md`, mise à jour du README, de `verification.md` et de ce document. Livraison 1.1.0. | [#67](https://github.com/elzo667/TaskFlow/issues/67), [#55](https://github.com/elzo667/TaskFlow/issues/55), [#56](https://github.com/elzo667/TaskFlow/issues/56), [#57](https://github.com/elzo667/TaskFlow/issues/57) | [#68](https://github.com/elzo667/TaskFlow/pull/68), [#69](https://github.com/elzo667/TaskFlow/pull/69), [#70](https://github.com/elzo667/TaskFlow/pull/70), [#71](https://github.com/elzo667/TaskFlow/pull/71), [#72](https://github.com/elzo667/TaskFlow/pull/72) |
+| Jael Mulamba Ilunga | Assigné à l'export Excel et à la redirection Log4j (#52, #53, #54), réalisés finalement par Laeticia Hammi. Aucune pull request du mini-projet 2 à cette date. | [#52](https://github.com/elzo667/TaskFlow/issues/52), [#53](https://github.com/elzo667/TaskFlow/issues/53), [#54](https://github.com/elzo667/TaskFlow/issues/54) | |
