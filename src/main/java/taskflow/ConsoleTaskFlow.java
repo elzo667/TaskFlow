@@ -3,10 +3,12 @@ package taskflow;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
+import java.util.Locale;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,7 +24,10 @@ public class ConsoleTaskFlow {
     private static final String CHOIX_SAUVEGARDER = "6";
     private static final String CHOIX_A_FAIRE = "7";
     private static final String CHOIX_RECHERCHER = "8";
+    private static final String CHOIX_EXPORTER = "9";
     private static final String CHOIX_QUITTER = "0";
+    private static final String FICHIER_EXPORT_PAR_DEFAUT = "export-taches.xlsx";
+    private static final String EXTENSION_EXCEL = ".xlsx";
     private static final String CHOIX_DEFINIR_ECHEANCE = "1";
     private static final String CHOIX_RETIRER_ECHEANCE = "2";
     private static final String CHOIX_ANNULER_ECHEANCE = "0";
@@ -31,6 +36,7 @@ public class ConsoleTaskFlow {
     private final SaisieConsole entree = new SaisieConsole();
     private final AffichageConsole affichage = new AffichageConsole();
     private final GestionTaches gestion = new GestionTaches();
+    private final ExportExcel export = new ExportExcel();
 
     public void demarrer() {
         System.out.println("TASKFLOW — Gestion des tâches");
@@ -53,6 +59,7 @@ public class ConsoleTaskFlow {
                 case CHOIX_SAUVEGARDER: sauvegarder(); break;
                 case CHOIX_A_FAIRE: afficherTachesAFaire(); break;
                 case CHOIX_RECHERCHER: rechercherParTitre(); break;
+                case CHOIX_EXPORTER: exporterExcel(); break;
                 case CHOIX_QUITTER:
                     System.out.println("\nFermeture de TaskFlow. À bientôt.");
                     LOG.info("Arrêt de TaskFlow");
@@ -82,6 +89,36 @@ public class ConsoleTaskFlow {
             System.out.println("Détail : " + e.getMessage());
             System.out.println("Le fichier n'a pas été modifié. Corrigez-le ou supprimez-le, puis relancez TaskFlow.");
             return false;
+        }
+    }
+
+    private void exporterExcel() {
+        System.out.println("\nEXPORTER LES TÂCHES VERS EXCEL\n");
+        String nom = entree.lire("Nom du fichier (Entrée pour " + FICHIER_EXPORT_PAR_DEFAUT + ") : ").trim();
+        if (entree.estTerminee()) {
+            return;
+        }
+        if (nom.isEmpty()) {
+            nom = FICHIER_EXPORT_PAR_DEFAUT;
+        } else if (!nom.toLowerCase(Locale.ROOT).endsWith(EXTENSION_EXCEL)) {
+            nom = nom + EXTENSION_EXCEL;
+        }
+        Path fichier = Paths.get(nom);
+        List<Tache> taches = gestion.lister();
+        try {
+            export.exporter(fichier, taches);
+        } catch (IOException | InvalidPathException e) {
+            LOG.error("Échec de l'export Excel", e);
+            System.out.println("\nÉchec de l'export : impossible d'écrire le fichier " + nom + ".");
+            System.out.println("Vérifiez que le dossier existe et que le fichier n'est pas ouvert dans Excel.");
+            System.out.println("Aucune tâche n'a été exportée.");
+            return;
+        }
+        LOG.info("Export Excel réussi ({} tâches)", taches.size());
+        if (taches.isEmpty()) {
+            System.out.println("\nAucune tâche à exporter : le classeur " + nom + " ne contient que la ligne d'en-tête.");
+        } else {
+            System.out.println("\nExport réussi : " + taches.size() + " tâche(s) exportée(s) dans " + nom + ".");
         }
     }
 
