@@ -179,8 +179,8 @@ Livrer TaskFlow 1.1.0 : un code assaini sans changement de comportement (volet A
 | US : message clair si l'export échoue | Récit utilisateur | [#53](https://github.com/elzo667/TaskFlow/issues/53) | [#71](https://github.com/elzo667/TaskFlow/pull/71) |
 | Rediriger Log4j vers SLF4J | Technique | [#54](https://github.com/elzo667/TaskFlow/issues/54) | [#72](https://github.com/elzo667/TaskFlow/pull/72) |
 | JAR exécutable avec toutes ses dépendances | Technique | [#55](https://github.com/elzo667/TaskFlow/issues/55) | [#69](https://github.com/elzo667/TaskFlow/pull/69) |
-| Livrer la version 1.1.0 (version, tag, release) | Technique | [#56](https://github.com/elzo667/TaskFlow/issues/56) | en cours |
-| Documentation du mini-projet 2 | Documentation | [#57](https://github.com/elzo667/TaskFlow/issues/57) | [#70](https://github.com/elzo667/TaskFlow/pull/70) et cette PR |
+| Livrer la version 1.1.0 (version, tag, release) | Technique | [#56](https://github.com/elzo667/TaskFlow/issues/56) | [#74](https://github.com/elzo667/TaskFlow/pull/74), étiquette `v1.1.0`, [release v1.1.0](https://github.com/elzo667/TaskFlow/releases/tag/v1.1.0) |
+| Documentation du mini-projet 2 | Documentation | [#57](https://github.com/elzo667/TaskFlow/issues/57) | [#70](https://github.com/elzo667/TaskFlow/pull/70), [#73](https://github.com/elzo667/TaskFlow/pull/73) et la PR de reproductibilité |
 
 Le diagnostic complet des mauvaises odeurs est dans [refactoring.md](refactoring.md) ; la construction et les dépendances dans [build.md](build.md) ; les vérifications dans [verification.md](verification.md).
 
