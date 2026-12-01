@@ -132,9 +132,17 @@ public class ConsoleTaskFlow {
         System.out.println("\nAjout annulé. Aucune tâche n'a été ajoutée.");
     }
 
-    private void afficherTaches() {
+    /** Affiche un message et retourne true si aucune tâche n'existe. */
+    private boolean signalerListeVide() {
         if (gestion.lister().isEmpty()) {
             System.out.println("\nAucune tâche à afficher.");
+            return true;
+        }
+        return false;
+    }
+
+    private void afficherTaches() {
+        if (signalerListeVide()) {
             return;
         }
         System.out.println("\nLISTE DES TÂCHES\n");
@@ -143,8 +151,7 @@ public class ConsoleTaskFlow {
     }
 
     private void afficherTachesAFaire() {
-        if (gestion.lister().isEmpty()) {
-            System.out.println("\nAucune tâche à afficher.");
+        if (signalerListeVide()) {
             return;
         }
         List<Tache> aFaire = gestion.listerAFaire();
@@ -158,8 +165,7 @@ public class ConsoleTaskFlow {
     }
 
     private void rechercherParTitre() {
-        if (gestion.lister().isEmpty()) {
-            System.out.println("\nAucune tâche à afficher.");
+        if (signalerListeVide()) {
             return;
         }
         System.out.println("\nRECHERCHER UNE TÂCHE PAR UN MOT DU TITRE\n");
