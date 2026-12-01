@@ -2,7 +2,7 @@ package taskflow;
 
 import java.util.List;
 
-/** Affichages de TaskFlow : menu principal et tableau des tâches. */
+/** Affichages de TaskFlow : menu principal, tableau des tâches et détail d'une tâche. */
 public class AffichageConsole {
     private static final String FORMAT_ENTETE_TABLEAU = "%-6s %-55s %-10s %-13s %s%n";
     private static final String FORMAT_LIGNE_TABLEAU = "%-6d %-55s %-10s %-13s %s%n";
@@ -27,5 +27,13 @@ public class AffichageConsole {
             System.out.printf(FORMAT_LIGNE_TABLEAU, tache.getId(), tache.getTitre(),
                     tache.getPriorite().getLibelle(), tache.getEcheanceTexte(), tache.getStatut().getLibelle());
         }
+    }
+
+    public void afficherDetail(Tache tache) {
+        System.out.println("Identifiant : " + tache.getId());
+        System.out.println("Titre       : " + tache.getTitre());
+        System.out.println("Priorité    : " + tache.getPriorite().getLibelle());
+        System.out.println("Échéance    : " + tache.getEcheanceTexte());
+        System.out.println("Statut      : " + tache.getStatut().getLibelle());
     }
 }
