@@ -90,7 +90,7 @@ Nous gardons le comportement demandé par l'énoncé. Pour une prochaine version
 | JDK | 24.0.2 (le projet est compilé pour Java 17) |
 | Exécuté par | Laeticia Hammi |
 
-Les scénarios 3 et 4 portent sur l'étiquette `v1.1.0` et la release ; ils sont exécutés après la publication (voir plus bas).
+Les scénarios 3 et 4 portent sur l'étiquette `v1.1.0` (commit `f85c07d`) et sur la release ; ils ont été exécutés le 2026-12-01 après la publication (voir « Reproductibilité »).
 
 ## Méthode
 
@@ -104,8 +104,8 @@ Les scénarios 3 et 4 portent sur l'étiquette `v1.1.0` et la release ; ils sont
 |---|---|---|---|---|---|
 | 1 | Non-régression | `./verification/rejouer.sh` après chaque refactoring (R1 à R7) et sur `afe334f` | Toutes les sorties identiques aux références | 13/13 après chaque pas de R7 ([#68](https://github.com/elzo667/TaskFlow/pull/68)), après le JAR ([#69](https://github.com/elzo667/TaskFlow/pull/69)), l'export ([#71](https://github.com/elzo667/TaskFlow/pull/71)) et le pont Log4j ([#72](https://github.com/elzo667/TaskFlow/pull/72)). Les références ont reçu une seule ligne (option 9 du menu) dans #71 ; le scénario 08 utilise `99` au lieu de `9` comme choix invalide, ce qui donne une sortie identique avec le code `v1.0.0` (vérifié : 13/13) | Conforme |
 | 2 | Données de la version 1.0.0 | Code du tag `v1.0.0` compilé et lancé : ajout de 3 tâches (Élevée avec échéance, Basse sans échéance, Normale avec échéance), tâche 1 terminée, sauvegarde. Fichier conservé dans [verification/donnees/v1.0.0-taches.txt](../verification/donnees/v1.0.0-taches.txt). Puis JAR 1.1.0 : `2`, ajout d'une tâche, `6` | Les 3 tâches rechargées sans perte, la nouvelle reçoit l'identifiant 4 | « 3 tâche(s) chargée(s) ». Identifiants, titres accentués, priorités, échéances (dont l'échéance vide) et statut Terminée identiques. Nouvelle tâche : identifiant 4. Après sauvegarde, le fichier ne diffère que par la ligne ajoutée | Conforme |
-| 3 | Construction depuis un clone neuf | Voir « Reproductibilité » | `./mvnw clean package` réussit sans autre étape ; le JAR se lance | Voir « Reproductibilité » | Voir plus bas |
-| 4 | JAR de la release | Voir « Reproductibilité » | Le JAR téléchargé démarre avec seulement Java | Voir « Reproductibilité » | Voir plus bas |
+| 3 | Construction depuis un clone neuf | Dossier vide, `git clone --branch v1.1.0`, `./mvnw clean package`, JAR copié seul dans un autre dossier vide puis lancé, `./verification/rejouer.sh` dans le clone | `./mvnw clean package` réussit sans autre étape ; le JAR se lance | BUILD SUCCESS sans avertissement ; `target/taskflow-1.1.0.jar` (21 148 384 octets). Le JAR démarre, ajout, export et sauvegarde réussis. Rejeu : 13/13 | Conforme |
+| 4 | JAR de la release | `taskflow-1.1.0.jar` téléchargé depuis la [release v1.1.0](https://github.com/elzo667/TaskFlow/releases/tag/v1.1.0) dans un dossier vide, lancé avec un `PATH` qui ne contient que Java | Le JAR téléchargé démarre avec seulement Java | Même empreinte SHA-256 que le JAR du clone neuf. Maven absent du `PATH`. Démarrage, ajout d'une tâche Élevée avec échéance, export `release.xlsx`, sauvegarde et arrêt réussis ; journal créé dans `logs/` | Conforme |
 | 5 | Export nominal | Fichier de 3 tâches (dont une sans échéance). `9`, Entrée ; puis `9`, `rapport` | `export-taches.xlsx` puis `rapport.xlsx` ; en-tête et une ligne par tâche, cellule vide sans échéance | « Export réussi : 3 tâche(s) exportée(s) dans export-taches.xlsx. » puis « … dans rapport.xlsx. ». Feuille « Tâches » : `Identifiant, Titre, Priorité, Échéance, Statut`, puis `1, Vérifier la sauvegarde du serveur, Élevée, 2026-10-25, Terminée` ; `2, Mettre à jour le guide utilisateur, Basse, (vide), À faire` ; `3, Préparer le poste, Normale, 2026-12-15, À faire` | Conforme |
 | 6 | Export d'une liste vide | Dossier vide, aucun `taches.txt`. `9`, `vide` | Classeur avec l'en-tête seul et message explicite (comportement documenté dans le README) | « Aucune tâche à exporter : le classeur vide.xlsx ne contient que la ligne d'en-tête. » Le classeur contient une seule ligne, l'en-tête | Conforme |
 | 7 | Échec d'export | a) `9`, `dossier-inexistant/x.xlsx`. b) `rapport.xlsx` ouvert en exclusivité par un autre processus (comme Excel sous Windows), puis `9`, `rapport.xlsx` | Message clair, échec journalisé, aucun succès annoncé | a) et b) « Échec de l'export : impossible d'écrire le fichier … », « Vérifiez que le dossier existe et que le fichier n'est pas ouvert dans Excel. », « Aucune tâche n'a été exportée. » Aucun message de réussite. Journal : `ERROR … Échec de l'export Excel` suivi de `NoSuchFileException` (a) ou de l'exception d'accès refusé (b). En b), `rapport.xlsx` est inchangé (même empreinte MD5) | Conforme |
@@ -116,7 +116,28 @@ Observation : quand le démarrage est interrompu par un fichier mal formé, le j
 
 ## Reproductibilité
 
-À compléter après la publication de la release `v1.1.0` (section 6.4 de l'énoncé) :
+Vérifications de la section 6.4 de l'énoncé, exécutées le 2026-12-01 par Laeticia Hammi, après la pose de l'étiquette `v1.1.0` et la publication de la release.
 
-- clone neuf dans un dossier vide, `./mvnw clean package`, lancement du JAR, rejeu des scénarios ;
-- téléchargement du JAR de la release et lancement avec seulement Java.
+**Clone neuf**
+
+```bash
+mkdir clone-neuf && cd clone-neuf      # dossier vide
+git clone --branch v1.1.0 https://github.com/elzo667/TaskFlow.git
+cd TaskFlow
+./mvnw clean package                   # BUILD SUCCESS, aucun avertissement
+java -jar target/taskflow-1.1.0.jar    # lancé depuis un autre dossier vide
+./verification/rejouer.sh              # 13/13 scénarios identiques aux références
+```
+
+Le clone ne contient ni `target/` ni `logs/` ; aucune étape autre que `./mvnw clean package` n'est nécessaire (Maven n'est pas installé sur le poste, le wrapper le télécharge).
+
+**JAR de la release**
+
+```text
+taskflow-1.1.0.jar  21 148 384 octets
+SHA-256 e55bda951564072833a90261c1df0f3c46852465c775ce6963af8eafc2f73d54
+```
+
+Téléchargé dans un dossier vide, puis lancé avec `java -jar taskflow-1.1.0.jar` dans un environnement dont le `PATH` ne contient que le dossier de Java. L'empreinte est identique à celle du JAR construit depuis le clone neuf : le fichier publié est bien celui que produit `./mvnw clean package` à l'étiquette `v1.1.0`.
+
+Ces deux vérifications sont consignées après la pose de l'étiquette : elles ne figurent donc pas dans l'archive `TaskFlow_MP2_Equipe20.zip`, qui correspond exactement à `v1.1.0`, mais dans la branche `main` du dépôt.
