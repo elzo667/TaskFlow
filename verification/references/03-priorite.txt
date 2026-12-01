@@ -10,6 +10,7 @@ TASKFLOW — Gestion des tâches
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -28,6 +29,7 @@ La priorité de la tâche « Vérifier la sauvegarde du serveur » est maintenan
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -46,6 +48,7 @@ La priorité de la tâche « Mettre à jour le guide utilisateur » est maintena
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -64,6 +67,7 @@ La priorité de la tâche « Préparer le poste de Marie » est maintenant : Nor
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -82,6 +86,7 @@ Priorité invalide. La priorité actuelle est conservée.
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -98,6 +103,7 @@ Aucune tâche ne porte l'identifiant 99.
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
@@ -118,6 +124,7 @@ Nombre de tâches : 3
 6. Sauvegarder les données
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
+9. Exporter les tâches vers Excel
 0. Quitter
 
 Votre choix : 
