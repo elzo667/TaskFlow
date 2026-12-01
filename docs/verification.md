@@ -75,3 +75,48 @@ Nous gardons le comportement demandé par l'énoncé. Pour une prochaine version
 - **Fin de lignes** : sous Windows, le fichier est écrit avec des fins de ligne CRLF. Le chargement les accepte. Le comportement avec un fichier créé sous un autre système n'a pas été vérifié.
 - **Code de sortie** : quand le démarrage est interrompu par un fichier mal formé, le programme se termine avec le code 0 (succès). Ce n'est pas exigé par l'énoncé, mais un code non nul serait plus précis pour un script.
 - **Recherche sans les accents** (option 8, US-19) : la recherche ignore les majuscules mais pas les accents. « verifier » ne trouve pas « Vérifier la sauvegarde », alors que la saisie de priorité ignore déjà les accents. Signalé dans la revue de [#41](https://github.com/elzo667/TaskFlow/pull/41).
+
+---
+
+# Mini-projet 2 — version 1.1.0
+
+## Contexte d'exécution
+
+| Élément | Valeur |
+|---|---|
+| Version vérifiée | `main` au commit `afe334f` (après #72), JAR `taskflow-1.1.0-SNAPSHOT.jar` produit par `./mvnw clean package` |
+| Date | 2026-12-01 |
+| Système | Windows 11 |
+| JDK | 24.0.2 (le projet est compilé pour Java 17) |
+| Exécuté par | Laeticia Hammi |
+
+Les scénarios 3 et 4 portent sur l'étiquette `v1.1.0` et la release ; ils sont exécutés après la publication (voir plus bas).
+
+## Méthode
+
+- **Scénarios rejouables** : `./verification/rejouer.sh` (voir [refactoring.md](refactoring.md)). Chaque scénario part d'un état connu, s'exécute dans un dossier temporaire et sa sortie est comparée à la référence avec `diff`.
+- **Autres scénarios** : le JAR est copié seul dans un dossier vide, les saisies sont envoyées par un fichier redirigé vers l'entrée standard, puis la console, le fichier `taches.txt`, le journal `logs/taskflow.log` et les classeurs produits sont examinés.
+- Les classeurs ont été relus avec la bibliothèque Python `openpyxl`, qui lit les fichiers `.xlsx` comme Excel ou LibreOffice.
+
+## Tableau de vérification
+
+| # | Scénario | Données et saisies | Résultat attendu | Résultat observé | Conclusion |
+|---|---|---|---|---|---|
+| 1 | Non-régression | `./verification/rejouer.sh` après chaque refactoring (R1 à R7) et sur `afe334f` | Toutes les sorties identiques aux références | 13/13 après chaque pas de R7 ([#68](https://github.com/elzo667/TaskFlow/pull/68)), après le JAR ([#69](https://github.com/elzo667/TaskFlow/pull/69)), l'export ([#71](https://github.com/elzo667/TaskFlow/pull/71)) et le pont Log4j ([#72](https://github.com/elzo667/TaskFlow/pull/72)). Les références ont reçu une seule ligne (option 9 du menu) dans #71 ; le scénario 08 utilise `99` au lieu de `9` comme choix invalide, ce qui donne une sortie identique avec le code `v1.0.0` (vérifié : 13/13) | Conforme |
+| 2 | Données de la version 1.0.0 | Code du tag `v1.0.0` compilé et lancé : ajout de 3 tâches (Élevée avec échéance, Basse sans échéance, Normale avec échéance), tâche 1 terminée, sauvegarde. Fichier conservé dans [verification/donnees/v1.0.0-taches.txt](../verification/donnees/v1.0.0-taches.txt). Puis JAR 1.1.0 : `2`, ajout d'une tâche, `6` | Les 3 tâches rechargées sans perte, la nouvelle reçoit l'identifiant 4 | « 3 tâche(s) chargée(s) ». Identifiants, titres accentués, priorités, échéances (dont l'échéance vide) et statut Terminée identiques. Nouvelle tâche : identifiant 4. Après sauvegarde, le fichier ne diffère que par la ligne ajoutée | Conforme |
+| 3 | Construction depuis un clone neuf | Voir « Reproductibilité » | `./mvnw clean package` réussit sans autre étape ; le JAR se lance | Voir « Reproductibilité » | Voir plus bas |
+| 4 | JAR de la release | Voir « Reproductibilité » | Le JAR téléchargé démarre avec seulement Java | Voir « Reproductibilité » | Voir plus bas |
+| 5 | Export nominal | Fichier de 3 tâches (dont une sans échéance). `9`, Entrée ; puis `9`, `rapport` | `export-taches.xlsx` puis `rapport.xlsx` ; en-tête et une ligne par tâche, cellule vide sans échéance | « Export réussi : 3 tâche(s) exportée(s) dans export-taches.xlsx. » puis « … dans rapport.xlsx. ». Feuille « Tâches » : `Identifiant, Titre, Priorité, Échéance, Statut`, puis `1, Vérifier la sauvegarde du serveur, Élevée, 2026-10-25, Terminée` ; `2, Mettre à jour le guide utilisateur, Basse, (vide), À faire` ; `3, Préparer le poste, Normale, 2026-12-15, À faire` | Conforme |
+| 6 | Export d'une liste vide | Dossier vide, aucun `taches.txt`. `9`, `vide` | Classeur avec l'en-tête seul et message explicite (comportement documenté dans le README) | « Aucune tâche à exporter : le classeur vide.xlsx ne contient que la ligne d'en-tête. » Le classeur contient une seule ligne, l'en-tête | Conforme |
+| 7 | Échec d'export | a) `9`, `dossier-inexistant/x.xlsx`. b) `rapport.xlsx` ouvert en exclusivité par un autre processus (comme Excel sous Windows), puis `9`, `rapport.xlsx` | Message clair, échec journalisé, aucun succès annoncé | a) et b) « Échec de l'export : impossible d'écrire le fichier … », « Vérifiez que le dossier existe et que le fichier n'est pas ouvert dans Excel. », « Aucune tâche n'a été exportée. » Aucun message de réussite. Journal : `ERROR … Échec de l'export Excel` suivi de `NoSuchFileException` (a) ou de l'exception d'accès refusé (b). En b), `rapport.xlsx` est inchangé (même empreinte MD5) | Conforme |
+| 8 | Journal | Fichier v1.0.0 chargé ; `99` (choix invalide), priorité `urgent`, identifiant `42`, terminer la tâche 1 déjà terminée, titre composé d'espaces puis `annuler`, échéance `2026-02-30`, export réussi, export vers un dossier inexistant, sauvegarde, `0`. Puis sauvegarde avec `taches.txt` en lecture seule. Puis démarrage avec un fichier dont l'en-tête est `MAUVAIS` | Les événements de la section 5.1 apparaissent, sans contenu personnel ; rien de nouveau dans la console | INFO : démarrage, « 3 tâche(s) chargée(s) », « Export Excel réussi (3 tâches) », « Sauvegarde réussie (3 tâches) », arrêt. WARN : choix du menu, priorité, titre, échéance refusés, « Identifiant inconnu : 42 », « Tâche 1 déjà terminée ». ERROR avec exception : export, sauvegarde (`AccessDeniedException`), fichier illisible (`FormatInvalideException`). Aucun titre de tâche dans le journal. Aucune ligne de journal dans la console des trois exécutions | Conforme |
+| 9 | Message Log4j | Export avant et après [#72](https://github.com/elzo667/TaskFlow/pull/72) | Plus aucun message Log4j lors d'un export | Avant : `main ERROR Log4j API could not find a logging provider.` dans la console. Après : aucune ligne contenant « Log4j » ; export réussi | Conforme |
+
+Observation : quand le démarrage est interrompu par un fichier mal formé, le journal contient le démarrage et l'erreur, mais pas de ligne « Arrêt de TaskFlow ».
+
+## Reproductibilité
+
+À compléter après la publication de la release `v1.1.0` (section 6.4 de l'énoncé) :
+
+- clone neuf dans un dossier vide, `./mvnw clean package`, lancement du JAR, rejeu des scénarios ;
+- téléchargement du JAR de la release et lancement avec seulement Java.
