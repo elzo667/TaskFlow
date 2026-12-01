@@ -116,13 +116,13 @@ public class ConsoleTaskFlow {
             return;
         }
 
-        Tache t = gestion.ajouter(titre, priorite, echeance);
+        Tache tache = gestion.ajouter(titre, priorite, echeance);
         System.out.println("\nTâche ajoutée avec succès.\n");
-        System.out.println("Identifiant : " + t.getId());
-        System.out.println("Titre       : " + t.getTitre());
-        System.out.println("Priorité    : " + t.getPriorite().getLibelle());
-        System.out.println("Échéance    : " + t.getEcheanceTexte());
-        System.out.println("Statut      : " + t.getStatut().getLibelle());
+        System.out.println("Identifiant : " + tache.getId());
+        System.out.println("Titre       : " + tache.getTitre());
+        System.out.println("Priorité    : " + tache.getPriorite().getLibelle());
+        System.out.println("Échéance    : " + tache.getEcheanceTexte());
+        System.out.println("Statut      : " + tache.getStatut().getLibelle());
     }
 
     private void annulerAjout() {
@@ -181,26 +181,26 @@ public class ConsoleTaskFlow {
 
     private void terminerTache() {
         System.out.println("\nMARQUER UNE TÂCHE COMME TERMINÉE\n");
-        Tache t = demanderTache();
-        if (t == null) {
+        Tache tache = demanderTache();
+        if (tache == null) {
             return;
         }
-        if (t.getStatut() == Statut.TERMINEE) {
-            System.out.println("\nLa tâche « " + t.getTitre() + " » est déjà terminée.");
-            LOG.warn("Tâche {} déjà terminée", t.getId());
+        if (tache.getStatut() == Statut.TERMINEE) {
+            System.out.println("\nLa tâche « " + tache.getTitre() + " » est déjà terminée.");
+            LOG.warn("Tâche {} déjà terminée", tache.getId());
         } else {
-            gestion.terminer(t.getId());
-            System.out.println("\nLa tâche « " + t.getTitre() + " » est maintenant terminée.");
+            gestion.terminer(tache.getId());
+            System.out.println("\nLa tâche « " + tache.getTitre() + " » est maintenant terminée.");
         }
     }
 
     private void modifierPriorite() {
         System.out.println("\nMODIFIER LA PRIORITÉ D'UNE TÂCHE\n");
-        Tache t = demanderTache();
-        if (t == null) {
+        Tache tache = demanderTache();
+        if (tache == null) {
             return;
         }
-        System.out.println("\nPriorité actuelle : " + t.getPriorite().getLibelle());
+        System.out.println("\nPriorité actuelle : " + tache.getPriorite().getLibelle());
         Priorite nouvelle = Priorite.depuisTexte(
                 entree.lire("Nouvelle priorité (Basse, Normale, Élevée ou 1, 2, 3) : "));
         if (nouvelle == null) {
@@ -208,19 +208,19 @@ public class ConsoleTaskFlow {
             LOG.warn("Saisie invalide refusée : priorité");
             return;
         }
-        gestion.modifierPriorite(t.getId(), nouvelle);
-        System.out.println("\nLa priorité de la tâche « " + t.getTitre()
+        gestion.modifierPriorite(tache.getId(), nouvelle);
+        System.out.println("\nLa priorité de la tâche « " + tache.getTitre()
                 + " » est maintenant : " + nouvelle.getLibelle() + ".");
     }
 
     private void gererEcheance() {
         System.out.println("\nGÉRER L'ÉCHÉANCE D'UNE TÂCHE\n");
-        Tache t = demanderTache();
-        if (t == null) {
+        Tache tache = demanderTache();
+        if (tache == null) {
             return;
         }
-        System.out.println("\nTâche : " + t.getTitre());
-        System.out.println("Échéance actuelle : " + t.getEcheanceTexte());
+        System.out.println("\nTâche : " + tache.getTitre());
+        System.out.println("Échéance actuelle : " + tache.getEcheanceTexte());
         System.out.println();
         System.out.println("1. Définir ou modifier l'échéance");
         System.out.println("2. Retirer l'échéance");
@@ -228,15 +228,15 @@ public class ConsoleTaskFlow {
         System.out.println();
         String choix = entree.lire("Votre choix : ").trim();
         switch (choix) {
-            case "1": definirEcheance(t); break;
-            case "2": retirerEcheance(t); break;
+            case "1": definirEcheance(tache); break;
+            case "2": retirerEcheance(tache); break;
             case "0": System.out.println("\nOpération annulée."); break;
             default: System.out.println("\nChoix invalide. Aucune modification.");
                 LOG.warn("Saisie invalide refusée : choix de l'échéance");
         }
     }
 
-    private void definirEcheance(Tache t) {
+    private void definirEcheance(Tache tache) {
         String saisie = entree.lire("Nouvelle échéance (AAAA-MM-JJ) : ").trim();
         LocalDate date;
         try {
@@ -246,17 +246,17 @@ public class ConsoleTaskFlow {
             LOG.warn("Saisie invalide refusée : échéance");
             return;
         }
-        String ancienne = t.getEcheanceTexte();
-        gestion.modifierEcheance(t.getId(), date);
+        String ancienne = tache.getEcheanceTexte();
+        gestion.modifierEcheance(tache.getId(), date);
         System.out.println("\nÉchéance mise à jour : " + date + " (ancienne : " + ancienne + ").");
     }
 
-    private void retirerEcheance(Tache t) {
-        if (t.getEcheance() == null) {
+    private void retirerEcheance(Tache tache) {
+        if (tache.getEcheance() == null) {
             System.out.println("\nCette tâche n'a aucune échéance. Rien à retirer.");
             return;
         }
-        gestion.retirerEcheance(t.getId());
+        gestion.retirerEcheance(tache.getId());
         System.out.println("\nL'échéance a été retirée. Échéance actuelle : Aucune.");
     }
 
