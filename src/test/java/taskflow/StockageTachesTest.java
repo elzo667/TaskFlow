@@ -168,4 +168,61 @@ class StockageTachesTest {
                 () -> assertNotNull(stockage)
         );
     }
+
+    @Test
+    @DisplayName("Une liste sauvegardée puis rechargée est identique champ par champ")
+    void sauvegardePuisRechargementEstIdentique() throws IOException, StockageTaches.FormatInvalideException {
+        Tache avecEcheance = new Tache(1, "Avec échéance", Priorite.ELEVEE, LocalDate.of(2026, 12, 15));
+        Tache sansEcheance = new Tache(2, "Sans échéance", Priorite.BASSE, null);
+        Tache terminee = new Tache(3, "Terminée", Priorite.NORMALE, LocalDate.of(2026, 11, 30));
+        terminee.setStatut(Statut.TERMINEE);
+        List<Tache> originales = List.of(avecEcheance, sansEcheance, terminee);
+
+        Path fichier = dossier.resolve("aller-retour.txt");
+        stockage.sauvegarder(fichier, originales);
+        List<Tache> rechargees = stockage.charger(fichier);
+
+        assertAll(
+                () -> assertEquals(originales.size(), rechargees.size()),
+                () -> assertEquals(originales.get(0).getId(), rechargees.get(0).getId()),
+                () -> assertEquals(originales.get(0).getTitre(), rechargees.get(0).getTitre()),
+                () -> assertEquals(originales.get(0).getPriorite(), rechargees.get(0).getPriorite()),
+                () -> assertEquals(originales.get(0).getEcheance(), rechargees.get(0).getEcheance()),
+                () -> assertEquals(originales.get(0).getStatut(), rechargees.get(0).getStatut()),
+                () -> assertEquals(originales.get(1).getId(), rechargees.get(1).getId()),
+                () -> assertEquals(originales.get(1).getTitre(), rechargees.get(1).getTitre()),
+                () -> assertEquals(originales.get(1).getPriorite(), rechargees.get(1).getPriorite()),
+                () -> assertNull(rechargees.get(1).getEcheance()),
+                () -> assertEquals(originales.get(1).getStatut(), rechargees.get(1).getStatut()),
+                () -> assertEquals(originales.get(2).getId(), rechargees.get(2).getId()),
+                () -> assertEquals(originales.get(2).getTitre(), rechargees.get(2).getTitre()),
+                () -> assertEquals(originales.get(2).getPriorite(), rechargees.get(2).getPriorite()),
+                () -> assertEquals(originales.get(2).getEcheance(), rechargees.get(2).getEcheance()),
+                () -> assertEquals(Statut.TERMINEE, rechargees.get(2).getStatut())
+        );
+    }
+
+    @Test
+    @DisplayName("Un fichier de données de la version 1.0.0 se recharge sans perte")
+    void fichierV100SeRechargeSansPerte() throws IOException, StockageTaches.FormatInvalideException {
+        Path fichier = dossier.resolve("v1.0.0.txt");
+        Files.write(fichier, List.of(
+                "TASKFLOW-V1",
+                "1\tPremière tâche\tNORMALE\t2026-01-10\tA_FAIRE",
+                "2\tDeuxième tâche\tELEVEE\t\tTERMINEE"), StandardCharsets.UTF_8);
+
+        List<Tache> taches = stockage.charger(fichier);
+
+        assertAll(
+                () -> assertEquals(2, taches.size()),
+                () -> assertEquals(1, taches.get(0).getId()),
+                () -> assertEquals("Première tâche", taches.get(0).getTitre()),
+                () -> assertEquals(Priorite.NORMALE, taches.get(0).getPriorite()),
+                () -> assertEquals(LocalDate.of(2026, 1, 10), taches.get(0).getEcheance()),
+                () -> assertEquals(Statut.A_FAIRE, taches.get(0).getStatut()),
+                () -> assertEquals(2, taches.get(1).getId()),
+                () -> assertNull(taches.get(1).getEcheance()),
+                () -> assertEquals(Statut.TERMINEE, taches.get(1).getStatut())
+        );
+    }
 }
