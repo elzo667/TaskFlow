@@ -1,75 +1,75 @@
-TASKFLOW ó Gestion des t‚ches
+TASKFLOW ‚Äî Gestion des t√¢ches
 
-Aucun fichier de donnÈes trouvÈ.
-L'application dÈmarre avec une liste vide.
+Aucun fichier de donn√©es trouv√©.
+L'application d√©marre avec une liste vide.
 
-1. Ajouter une t‚che
-2. Afficher les t‚ches
-3. Marquer une t‚che comme terminÈe
-4. Modifier la prioritÈ d'une t‚che
-5. GÈrer l'ÈchÈance d'une t‚che
-6. Sauvegarder les donnÈes
-7. Afficher seulement les t‚ches ‡ faire
-8. Rechercher une t‚che par un mot du titre
-9. Exporter les t‚ches vers Excel
-10. Envoyer le rÈsumÈ au service de rapports
+1. Ajouter une t√¢che
+2. Afficher les t√¢ches
+3. Marquer une t√¢che comme termin√©e
+4. Modifier la priorit√© d'une t√¢che
+5. G√©rer l'√©ch√©ance d'une t√¢che
+6. Sauvegarder les donn√©es
+7. Afficher seulement les t√¢ches √† faire
+8. Rechercher une t√¢che par un mot du titre
+9. Exporter les t√¢ches vers Excel
+10. Envoyer le r√©sum√© au service de rapports
 0. Quitter
 
 Votre choix : 
-AJOUTER UNE T¬CHE
+AJOUTER UNE T√ÇCHE
 
 Titre : 
-PrioritÈ : Basse (1), Normale (2) ou …levÈe (3)
-Appuyez sur EntrÈe pour choisir Normale.
-Votre prioritÈ : 
-…chÈance au format AAAA-MM-JJ
-Appuyez sur EntrÈe pour ne pas prÈciser d'ÈchÈance.
-Votre ÈchÈance : 
-T‚che ajoutÈe avec succËs.
+Priorit√© : Basse (1), Normale (2) ou √âlev√©e (3)
+Appuyez sur Entr√©e pour choisir Normale.
+Votre priorit√© : 
+√âch√©ance au format AAAA-MM-JJ
+Appuyez sur Entr√©e pour ne pas pr√©ciser d'√©ch√©ance.
+Votre √©ch√©ance : 
+T√¢che ajout√©e avec succ√®s.
 
 Identifiant : 1
 Titre       : T√¢che en retard
-PrioritÈ    : Normale
-…chÈance    : 2020-01-01
-Statut      : ¿ faire
+Priorit√©    : Normale
+√âch√©ance    : 2020-01-01
+Statut      : √Ä faire
 
-1. Ajouter une t‚che
-2. Afficher les t‚ches
-3. Marquer une t‚che comme terminÈe
-4. Modifier la prioritÈ d'une t‚che
-5. GÈrer l'ÈchÈance d'une t‚che
-6. Sauvegarder les donnÈes
-7. Afficher seulement les t‚ches ‡ faire
-8. Rechercher une t‚che par un mot du titre
-9. Exporter les t‚ches vers Excel
-10. Envoyer le rÈsumÈ au service de rapports
+1. Ajouter une t√¢che
+2. Afficher les t√¢ches
+3. Marquer une t√¢che comme termin√©e
+4. Modifier la priorit√© d'une t√¢che
+5. G√©rer l'√©ch√©ance d'une t√¢che
+6. Sauvegarder les donn√©es
+7. Afficher seulement les t√¢ches √† faire
+8. Rechercher une t√¢che par un mot du titre
+9. Exporter les t√¢ches vers Excel
+10. Envoyer le r√©sum√© au service de rapports
 0. Quitter
 
 Votre choix : 
-ENVOYER LE R…SUM… AU SERVICE DE RAPPORTS
+ENVOYER LE R√âSUM√â AU SERVICE DE RAPPORTS
 
-RÈsumÈ des t‚ches :
+R√©sum√© des t√¢ches :
   Total          : 1
-  ¿ faire        : 1
-  TerminÈes      : 0
+  √Ä faire        : 1
+  Termin√©es      : 0
   En retard      : 1
 
 Service de rapports : http://test.local/rapports
-ClÈ d'accËs         : cle1****
+Cl√© d'acc√®s         : cle1****
 
-Envoi simulÈ : aucun appel rÈseau n'a ÈtÈ effectuÈ.
+Envoi simul√© : aucun appel r√©seau n'a √©t√© effectu√©.
 
-1. Ajouter une t‚che
-2. Afficher les t‚ches
-3. Marquer une t‚che comme terminÈe
-4. Modifier la prioritÈ d'une t‚che
-5. GÈrer l'ÈchÈance d'une t‚che
-6. Sauvegarder les donnÈes
-7. Afficher seulement les t‚ches ‡ faire
-8. Rechercher une t‚che par un mot du titre
-9. Exporter les t‚ches vers Excel
-10. Envoyer le rÈsumÈ au service de rapports
+1. Ajouter une t√¢che
+2. Afficher les t√¢ches
+3. Marquer une t√¢che comme termin√©e
+4. Modifier la priorit√© d'une t√¢che
+5. G√©rer l'√©ch√©ance d'une t√¢che
+6. Sauvegarder les donn√©es
+7. Afficher seulement les t√¢ches √† faire
+8. Rechercher une t√¢che par un mot du titre
+9. Exporter les t√¢ches vers Excel
+10. Envoyer le r√©sum√© au service de rapports
 0. Quitter
 
 Votre choix : 
-Fermeture de TaskFlow. ¿ bientÙt.
+Fermeture de TaskFlow. √Ä bient√¥t.

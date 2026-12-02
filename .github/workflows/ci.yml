@@ -30,7 +30,7 @@ jobs:
           TASKFLOW_EXPORTS: /tmp/exports-ci
         run: |
           mkdir -p /tmp/exports-ci
-          java -jar target/taskflow-*.jar < verification/scenarios/14-resume.txt > /tmp/sortie-14.txt 2>&1
+          java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstdin.encoding=UTF-8 -jar target/taskflow-*.jar < verification/scenarios/14-resume.txt > /tmp/sortie-14.txt 2>&1
           diff -u verification/references/14-resume-test.txt /tmp/sortie-14.txt
 
       - name: Rejouer tous les scénarios de vérification
