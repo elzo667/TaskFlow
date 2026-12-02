@@ -108,4 +108,26 @@ public class GestionTaches {
         }
         prochainId = max + 1;
     }
+
+    /** Indique si la tâche est en retard à la date donnée. */
+    public boolean estEnRetard(Tache tache, LocalDate aujourdhui) {
+        if (tache == null || aujourdhui == null) {
+            return false;
+        }
+        if (tache.getStatut() == Statut.TERMINEE || tache.getEcheance() == null) {
+            return false;
+        }
+        return tache.getEcheance().isBefore(aujourdhui);
+    }
+
+    /** Retourne les tâches en retard à la date donnée. */
+    public List<Tache> tachesEnRetard(LocalDate aujourdhui) {
+        List<Tache> enRetard = new ArrayList<>();
+        for (Tache t : taches) {
+            if (estEnRetard(t, aujourdhui)) {
+                enRetard.add(t);
+            }
+        }
+        return enRetard;
+    }
 }
