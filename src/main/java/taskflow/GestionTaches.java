@@ -3,6 +3,7 @@ package taskflow;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import org.slf4j.Logger;
@@ -128,6 +129,7 @@ public class GestionTaches {
                 enRetard.add(t);
             }
         }
+        enRetard.sort(Comparator.comparing(Tache::getEcheance));
         return enRetard;
     }
 }
