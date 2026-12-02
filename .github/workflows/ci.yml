@@ -49,3 +49,37 @@ jobs:
         with:
           name: jacoco-report
           path: target/site/jacoco/
+
+  publier:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Télécharger le JAR testé
+        uses: actions/download-artifact@v4
+        with:
+          name: taskflow-jar
+          path: target/
+
+      - name: Authentification à GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construire et publier l'image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/elzo667/taskflow:${{ github.run_number }}
+            ghcr.io/elzo667/taskflow:${{ github.sha }}
+            ghcr.io/elzo667/taskflow:1.2.0
