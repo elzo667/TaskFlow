@@ -172,4 +172,21 @@ class GestionTachesTest {
                 () -> assertNull(gestion.trouver(999))
         );
     }
+
+    @Test
+    @DisplayName("Les tâches en retard sont triées par échéance croissante")
+    void tachesEnRetardTrieesParEcheance() {
+        Tache recente = gestion.ajouter("Récente", Priorite.NORMALE, aujourdhui.minusDays(1));
+        Tache ancienne = gestion.ajouter("Ancienne", Priorite.ELEVEE, aujourdhui.minusDays(10));
+        Tache moyenne = gestion.ajouter("Moyenne", Priorite.BASSE, aujourdhui.minusDays(5));
+
+        List<Tache> resultat = gestion.tachesEnRetard(aujourdhui);
+
+        assertAll(
+                () -> assertEquals(3, resultat.size()),
+                () -> assertSame(ancienne, resultat.get(0), "la plus ancienne doit venir en premier"),
+                () -> assertSame(moyenne, resultat.get(1)),
+                () -> assertSame(recente, resultat.get(2), "la plus récente doit venir en dernier")
+        );
+    }
 }
