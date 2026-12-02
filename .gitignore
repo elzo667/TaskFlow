@@ -35,3 +35,5 @@ target/
 logs/
 *.xlsx
 !.mvn/wrapper/maven-wrapper.jar
+.env
+exports/
