@@ -50,8 +50,19 @@ public class AppConfig {
         Map<String, String> resultat = new LinkedHashMap<>();
         resultat.putAll(base);
         resultat.putAll(specifique);
-        resultat.putAll(variablesEnv);
+        for (Map.Entry<String, String> entree : variablesEnv.entrySet()) {
+            String cle = mapperVariable(entree.getKey());
+            if (cle != null) {
+                resultat.put(cle, entree.getValue());
+            }
+        }
         resultat.putAll(parametres);
+        String cle = resultat.get(CLE_CLE_RAPPORTS);
+        if (cle == null || cle.trim().isEmpty()) {
+            throw new ConfigurationException(
+                    "La clé rapports.cle est absente ou vide. Définissez la variable d'environnement RAPPORTS_CLE.");
+        }
+
         return new AppConfig(env, resultat);
     }
 
@@ -77,6 +88,18 @@ public class AppConfig {
 
     public String cleRapports() {
         return valeurs.get(CLE_CLE_RAPPORTS);
+    }
+
+    /** Convertit une variable d'environnement en clé de configuration. */
+    static String mapperVariable(String nom) {
+        switch (nom) {
+            case "TASKFLOW_DONNEES": return CLE_DONNEES;
+            case "TASKFLOW_EXPORTS": return CLE_EXPORTS;
+            case "RAPPORTS_URL": return CLE_URL_RAPPORTS;
+            case "RAPPORTS_CLE": return CLE_CLE_RAPPORTS;
+            case "APP_ENV": return VAR_APP_ENV;
+            default: return null;
+        }
     }
 
     private static Map<String, String> lireFichier(String nom) throws ConfigurationException {
