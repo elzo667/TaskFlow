@@ -11,6 +11,7 @@ TASKFLOW — Gestion des tâches
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
@@ -32,6 +33,7 @@ Ajout annulé. Aucune tâche n'a été ajoutée.
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
@@ -64,6 +66,7 @@ Statut      : À faire
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
@@ -81,6 +84,7 @@ Identifiant invalide. Entrez un nombre entier.
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
@@ -98,6 +102,7 @@ Aucune tâche ne porte l'identifiant 99.
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
@@ -112,6 +117,7 @@ Choix invalide. Veuillez entrer un nombre du menu.
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
@@ -126,6 +132,7 @@ Choix invalide. Veuillez entrer un nombre du menu.
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
@@ -148,6 +155,7 @@ Nombre de tâches : 4
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 

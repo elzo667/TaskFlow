@@ -11,6 +11,7 @@ TASKFLOW — Gestion des tâches
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
@@ -32,6 +33,7 @@ Nombre de tâches : 3
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 

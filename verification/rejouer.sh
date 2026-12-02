@@ -11,6 +11,7 @@
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 JOPTS="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstdin.encoding=UTF-8"
+export RAPPORTS_CLE="${RAPPORTS_CLE:-cle12345678}"
 
 if [ -z "${TASKFLOW_CMD:-}" ]; then
   JAR="$(ls "$ROOT"/target/taskflow-*.jar 2>/dev/null | grep -v '^.*/original-' | head -1)"

@@ -11,6 +11,7 @@ TASKFLOW — Gestion des tâches
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
@@ -28,6 +29,7 @@ La tâche « Vérifier la sauvegarde du serveur » est déjà terminée.
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
@@ -45,6 +47,7 @@ La tâche « Vérifier la sauvegarde du serveur » est déjà terminée.
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
@@ -62,6 +65,7 @@ La tâche « Mettre à jour le guide utilisateur » est maintenant terminée.
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
@@ -79,6 +83,7 @@ Aucune tâche ne porte l'identifiant 99.
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
@@ -96,6 +101,7 @@ Identifiant invalide. Entrez un nombre entier.
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
@@ -117,6 +123,7 @@ Nombre de tâches : 3
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
@@ -136,6 +143,7 @@ Nombre de tâches à faire : 1
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 
