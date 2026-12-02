@@ -26,6 +26,7 @@ public class ConsoleTaskFlow {
     private static final String CHOIX_A_FAIRE = "7";
     private static final String CHOIX_RECHERCHER = "8";
     private static final String CHOIX_EXPORTER = "9";
+    private static final String CHOIX_RESUME = "10";
     private static final String CHOIX_QUITTER = "0";
     private static final String FICHIER_EXPORT_PAR_DEFAUT = "export-taches.xlsx";
     private static final String EXTENSION_EXCEL = ".xlsx";
@@ -66,6 +67,7 @@ public class ConsoleTaskFlow {
                 case CHOIX_A_FAIRE: afficherTachesAFaire(); break;
                 case CHOIX_RECHERCHER: rechercherParTitre(); break;
                 case CHOIX_EXPORTER: exporterExcel(); break;
+                case CHOIX_RESUME: envoyerResume(); break;
                 case CHOIX_QUITTER:
                     System.out.println("\nFermeture de TaskFlow. À bientôt.");
                     LOG.info("Arrêt de TaskFlow");
@@ -327,5 +329,33 @@ public class ConsoleTaskFlow {
             LOG.warn("Identifiant inconnu : {}", id);
         }
         return tache;
+    }
+
+    private void envoyerResume() {
+        System.out.println("\nENVOYER LE RÉSUMÉ AU SERVICE DE RAPPORTS\n");
+        List<Tache> toutes = gestion.lister();
+        int aFaire = 0;
+        int terminees = 0;
+        for (Tache t : toutes) {
+            if (t.getStatut() == Statut.A_FAIRE) {
+                aFaire++;
+            } else if (t.getStatut() == Statut.TERMINEE) {
+                terminees++;
+            }
+        }
+        int enRetard = gestion.tachesEnRetard(LocalDate.now()).size();
+        String cle = config.cleRapports();
+        String cleMasquee = cle.length() >= 4 ? cle.substring(0, 4) + "****" : "****";
+        System.out.println("Résumé des tâches :");
+        System.out.println("  Total          : " + toutes.size());
+        System.out.println("  À faire        : " + aFaire);
+        System.out.println("  Terminées      : " + terminees);
+        System.out.println("  En retard      : " + enRetard);
+        System.out.println();
+        System.out.println("Service de rapports : " + config.urlRapports());
+        System.out.println("Clé d'accès         : " + cleMasquee);
+        System.out.println();
+        System.out.println("Envoi simulé : aucun appel réseau n'a été effectué.");
+        LOG.info("Résumé envoyé (simulation) : {} tâches, {} en retard", toutes.size(), enRetard);
     }
 }

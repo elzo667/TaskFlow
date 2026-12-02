@@ -18,6 +18,7 @@ public class AffichageConsole {
         System.out.println("7. Afficher seulement les tâches à faire");
         System.out.println("8. Rechercher une tâche par un mot du titre");
         System.out.println("9. Exporter les tâches vers Excel");
+        System.out.println("10. Envoyer le résumé au service de rapports");
         System.out.println("0. Quitter");
         System.out.println();
     }
