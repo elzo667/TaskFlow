@@ -14,8 +14,11 @@ JOPTS="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstdin.encoding=UTF-8"
 export RAPPORTS_CLE="${RAPPORTS_CLE:-cle12345678}"
 
 if [ -z "${TASKFLOW_CMD:-}" ]; then
-  JAR="$(ls "$ROOT"/target/taskflow-*.jar 2>/dev/null | grep -v '^.*/original-' | head -1)"
+  JAR="$(ls "$ROOT"/target/taskflow-*.jar 2>/dev/null | grep -v '^..*/original-' | grep -v -e '-shaded' | head -1)"
   [ -z "$JAR" ] && { echo "Aucun JAR trouvé : lancez ./mvnw clean package ou définissez TASKFLOW_CMD."; exit 2; }
+  case "$(uname)" in
+    CYGWIN*|MINGW*) JAR="$(cygpath --mixed "$JAR")" ;;
+  esac
   TASKFLOW_CMD="java $JOPTS -jar $JAR"
 fi
 
