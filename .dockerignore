@@ -1,0 +1,30 @@
+# Git et secrets
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+# Sources et documentation inutiles à l'image
+src/
+docs/
+verification/
+*.md
+
+# Sorties de build sauf le JAR shaded
+target/*
+!target/taskflow-1.2.0-SNAPSHOT.jar
+
+# Fichiers de données et exports locaux
+taches.txt
+exports/
+*.xlsx
+logs/
+out/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
