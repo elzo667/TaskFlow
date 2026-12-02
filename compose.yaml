@@ -1,0 +1,17 @@
+services:
+  taskflow:
+    build: .
+    image: taskflow:1.2.0
+    env_file:
+      - .env
+    environment:
+      TASKFLOW_DONNEES: /donnees/taches.txt
+      TASKFLOW_EXPORTS: /exports
+    volumes:
+      - taskflow-donnees:/donnees
+      - ./exports:/exports
+    stdin_open: true
+    tty: true
+
+volumes:
+  taskflow-donnees:
