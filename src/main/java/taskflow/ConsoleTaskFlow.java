@@ -15,7 +15,8 @@ import org.slf4j.LoggerFactory;
 /** Interface console de TaskFlow (menu, saisies et affichages). */
 public class ConsoleTaskFlow {
     private static final Logger LOG = LoggerFactory.getLogger(ConsoleTaskFlow.class);
-    private static final Path FICHIER = Paths.get("taches.txt");
+    private final AppConfig config;
+    private final Path fichierDonnees;
     private static final String CHOIX_AJOUTER = "1";
     private static final String CHOIX_AFFICHER = "2";
     private static final String CHOIX_TERMINER = "3";
@@ -37,6 +38,11 @@ public class ConsoleTaskFlow {
     private final AffichageConsole affichage = new AffichageConsole();
     private final GestionTaches gestion = new GestionTaches();
     private final ExportExcel export = new ExportExcel();
+
+    public ConsoleTaskFlow(AppConfig config) {
+        this.config = config;
+        this.fichierDonnees = Paths.get(config.donnees());
+    }
 
     public void demarrer() {
         System.out.println("TASKFLOW — Gestion des tâches");
@@ -73,19 +79,19 @@ public class ConsoleTaskFlow {
     }
 
     private boolean chargerAuDemarrage() {
-        if (!Files.exists(FICHIER)) {
+        if (!Files.exists(fichierDonnees)) {
             System.out.println("Aucun fichier de données trouvé.");
             System.out.println("L'application démarre avec une liste vide.");
             return true;
         }
         try {
-            List<Tache> chargees = stockage.charger(FICHIER);
+            List<Tache> chargees = stockage.charger(fichierDonnees);
             gestion.charger(chargees);
-            System.out.println(chargees.size() + " tâche(s) chargée(s) depuis " + FICHIER + ".");
+            System.out.println(chargees.size() + " tâche(s) chargée(s) depuis " + fichierDonnees + ".");
             return true;
         } catch (StockageTaches.FormatInvalideException | IOException e) {
             LOG.error("Fichier de données illisible", e);
-            System.out.println("Le fichier " + FICHIER + " est illisible ou mal formé.");
+            System.out.println("Le fichier " + fichierDonnees + " est illisible ou mal formé.");
             System.out.println("Détail : " + e.getMessage());
             System.out.println("Le fichier n'a pas été modifié. Corrigez-le ou supprimez-le, puis relancez TaskFlow.");
             return false;
@@ -103,7 +109,15 @@ public class ConsoleTaskFlow {
         } else if (!nom.toLowerCase(Locale.ROOT).endsWith(EXTENSION_EXCEL)) {
             nom = nom + EXTENSION_EXCEL;
         }
-        Path fichier = Paths.get(nom);
+        Path dossierExports = Paths.get(config.exports());
+        try {
+            Files.createDirectories(dossierExports);
+        } catch (IOException e) {
+            LOG.error("Impossible de créer le dossier des exports", e);
+            System.out.println("\nÉchec de l'export : impossible de créer le dossier " + config.exports() + ".");
+            return;
+        }
+        Path fichier = dossierExports.resolve(nom);
         List<Tache> taches = gestion.lister();
         try {
             export.exporter(fichier, taches);
@@ -124,12 +138,12 @@ public class ConsoleTaskFlow {
 
     private void sauvegarder() {
         try {
-            stockage.sauvegarder(FICHIER, gestion.lister());
+            stockage.sauvegarder(fichierDonnees, gestion.lister());
             System.out.println("\nSauvegarde réussie : " + gestion.lister().size()
-                    + " tâche(s) enregistrée(s) dans " + FICHIER + ".");
+                    + " tâche(s) enregistrée(s) dans " + fichierDonnees + ".");
         } catch (IOException e) {
             LOG.error("Échec de la sauvegarde", e);
-            System.out.println("\nÉchec de la sauvegarde : impossible d'écrire dans " + FICHIER + ".");
+            System.out.println("\nÉchec de la sauvegarde : impossible d'écrire dans " + fichierDonnees + ".");
             System.out.println("Cause possible : fichier en lecture seule ou dossier protégé.");
             System.out.println("Vos données n'ont pas été enregistrées.");
         }
