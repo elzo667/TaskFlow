@@ -141,3 +141,21 @@ SHA-256 e55bda951564072833a90261c1df0f3c46852465c775ce6963af8eafc2f73d54
 Téléchargé dans un dossier vide, puis lancé avec `java -jar taskflow-1.1.0.jar` dans un environnement dont le `PATH` ne contient que le dossier de Java. L'empreinte est identique à celle du JAR construit depuis le clone neuf : le fichier publié est bien celui que produit `./mvnw clean package` à l'étiquette `v1.1.0`.
 
 Ces deux vérifications sont consignées après la pose de l'étiquette : elles ne figurent donc pas dans l'archive `TaskFlow_MP2_Equipe20.zip`, qui correspond exactement à `v1.1.0`, mais dans la branche `main` du dépôt.
+
+
+## Vérification complémentaire du 2026-12-04
+
+Vérifications de la section 6.4 de l'énoncé, exécutées par Jael Mulamba Ilunga à partir d'un clone neuf de l'étiquette `v1.1.0` (commit `65df3ad15d854a3d553d9edaee29a2f4faf45beb`), sous Windows 11 avec Git Bash. Le code de ce commit est identique à celui du commit `f85c07d` cité plus haut : la différence entre les deux ne porte que sur `docs/organisation.md` et `docs/verification.md`.
+
+| # | Scénario | Résultat observé | Conclusion |
+|---|---|---|---|
+| 3 | Clone neuf, puis `./mvnw clean package` | BUILD SUCCESS. `target/taskflow-1.1.0.jar` : 21 148 384 octets | Conforme |
+| 1 | `./verification/rejouer.sh` dans le clone | 13/13 scénarios identiques aux références | Conforme |
+| 4 | JAR copié seul dans un dossier vide, lancé avec Java seulement | Le menu s'affiche, le dossier `logs/` est créé | Conforme |
+
+**Corrections à la section « Reproductibilité » ci-dessus**
+
+- La release GitHub `v1.1.0` n'existait pas le 2026-12-01 : seule l'étiquette était posée. La release a été publiée le 2026-12-04 par Jael Mulamba Ilunga, avec `taskflow-1.1.0.jar` et ses notes. Les vérifications décrites plus haut comme faites « après la publication » portent donc sur le JAR construit localement.
+- Empreinte du JAR publié : `SHA-256 948f61eeab3c6681dbce3fc60dc93046499f3cfbaf2640d9914d75a866fc4ad2` (21 148 384 octets). C'est la valeur affichée par GitHub et la valeur recalculée localement avec `sha256sum`.
+- L'empreinte `e55bda95...` notée plus haut correspond à une autre construction du même commit. Deux constructions donnent un JAR de **même taille mais d'empreinte différente** : le JAR n'est pas reproductible octet par octet, probablement à cause d'horodatages intégrés à l'archive. L'équivalence est établie par le comportement (13/13 scénarios identiques), pas par l'égalité des empreintes.
+- Piste d'amélioration, non réalisée : fixer `project.build.outputTimestamp` dans le `pom.xml` pour obtenir une construction reproductible.
