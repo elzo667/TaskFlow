@@ -27,6 +27,7 @@ Les emplacements sont ceux du tag `v1.0.0` (dossier `taskflow/`).
 | R5 | Classe trop chargée, couplage fort | `ConsoleTaskFlow` (335 lignes) : menu, saisies, affichages, chemin du fichier (l. 19), chargement et sauvegarde (l. 56-85) | Ajouter l'export Excel ou le journal oblige à modifier une classe qui fait déjà tout | Extract Class `SaisieConsole` et `AffichageConsole` | [#49](https://github.com/elzo667/TaskFlow/issues/49) | [#64](https://github.com/elzo667/TaskFlow/pull/64) |
 | R6 | Nom mystérieux, nombres magiques | `StockageTaches.charger` : tableau `c`, indices `c[0]` à `c[4]`, valeur `5` (l. 58-94) | Une erreur d'indice passe inaperçue à la lecture | Rename `c` → `champs`, constantes pour les indices et le nombre de champs | [#43](https://github.com/elzo667/TaskFlow/issues/43) | [#60](https://github.com/elzo667/TaskFlow/pull/60) |
 | R7 | Nom mystérieux, valeurs magiques, code dupliqué, méthode mal placée | `ConsoleTaskFlow` : variable `t` (l. 154, 234, 251, 274, 295, 309) ; choix `"1"`, `"2"`, `"0"` du sous-menu de l'échéance (l. 282-290) ; test « Aucune tâche à afficher » (l. 168-171, 182-185, 201-204) ; détail d'une tâche (l. 156-160) | Un nom d'une lettre oblige à relire le contexte ; le texte et le `case` du sous-menu peuvent diverger ; le message de liste vide est écrit trois fois | Rename, constantes, Extract Method `signalerListeVide()`, Move Method `afficherDetail()` | [#67](https://github.com/elzo667/TaskFlow/issues/67) | [#68](https://github.com/elzo667/TaskFlow/pull/68) |
+| R8 | Code dupliqué | `SaisieConsole` (l. 14) et `StockageTaches` (l. 33) : `DateTimeFormatter` `uuuu-MM-dd` strict défini deux fois, utilisé aussi dans `ConsoleTaskFlow` (l. 301) | Modifier le format d'un côté sans l'autre rendrait illisibles des dates acceptées à la saisie | Move Field : `Tache.FORMAT_DATE`, utilisé par les trois classes | [#137](https://github.com/elzo667/TaskFlow/issues/137) | [#138](https://github.com/elzo667/TaskFlow/pull/138) |
 
 Les Issues #43, #46 et #47 indiquaient pour `StockageTaches` des lignes situées au-delà de la fin du fichier (99 lignes au tag `v1.0.0`). Les numéros du tableau ci-dessus ont été vérifiés sur le tag.
 
@@ -164,6 +165,28 @@ affichage.afficherDetail(tache);
 
 Ce que ça facilite : `ConsoleTaskFlow` ne fait plus qu'enchaîner les étapes d'une commande ; tout ce qui s'affiche sous forme de tableau ou de fiche est dans `AffichageConsole`. Une nouvelle commande (comme l'export) peut réutiliser `signalerListeVide()`.
 
+### R8 — Move Field : format de date défini une seule fois
+
+Avant (deux définitions identiques, dans `SaisieConsole` et dans `StockageTaches`) :
+
+```java
+public static final DateTimeFormatter FORMAT_DATE =
+        DateTimeFormatter.ofPattern("uuuu-MM-dd").withResolverStyle(ResolverStyle.STRICT);
+```
+
+Après (une seule définition, dans `Tache`) :
+
+```java
+// Tache.java
+public static final DateTimeFormatter FORMAT_DATE =
+        DateTimeFormatter.ofPattern("uuuu-MM-dd").withResolverStyle(ResolverStyle.STRICT);
+
+// SaisieConsole, StockageTaches, ConsoleTaskFlow
+LocalDate.parse(saisie, Tache.FORMAT_DATE);
+```
+
+Ce que ça facilite : le format de date de TaskFlow se change à un seul endroit, et la saisie et le fichier de données ne peuvent plus diverger. Vérification : `./mvnw verify` (70 tests, 0 échec) et `./verification/rejouer.sh` (14/14, la base `main` comptant un scénario de plus que `v1.1.0`) après chacun des trois commits.
+
 ## Résultat
 
 À la fin du volet A, les responsabilités sont réparties ainsi :
@@ -177,9 +200,8 @@ Ce que ça facilite : `ConsoleTaskFlow` ne fait plus qu'enchaîner les étapes d
 | `StockageTaches` | Lecture et écriture du fichier `taches.txt` |
 | `Tache`, `Priorite`, `Statut` | Modèle de données |
 
-Chaque pull request de refactoring a été suivie d'un `./verification/rejouer.sh` sans aucun écart (13/13).
+Chaque pull request de refactoring a été suivie d'un `./verification/rejouer.sh` sans aucun écart (13/13). Le refactoring R8, fait à partir de `main`, a été vérifié avec 14/14 scénarios, car `main` compte un scénario de plus (`14-resume`).
 
 ## Odeurs restantes
 
-- **Format de date en double** : `DateTimeFormatter` `uuuu-MM-dd` strict est défini dans `SaisieConsole` et dans `StockageTaches`. Une modification de l'un sans l'autre rendrait illisibles des dates acceptées à la saisie.
 - **Fichier de données dans la console** : `ConsoleTaskFlow` connaît encore le chemin `taches.txt` et affiche les messages de chargement et de sauvegarde. `StockageTaches` ne fait que lire et écrire.

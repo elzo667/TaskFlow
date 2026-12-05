@@ -1,9 +1,7 @@
 package taskflow;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.time.format.ResolverStyle;
 import java.util.Scanner;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,8 +9,6 @@ import org.slf4j.LoggerFactory;
 /** Saisies au clavier de TaskFlow : lecture des lignes et validation des valeurs saisies. */
 public class SaisieConsole {
     private static final Logger LOG = LoggerFactory.getLogger(SaisieConsole.class);
-    public static final DateTimeFormatter FORMAT_DATE =
-            DateTimeFormatter.ofPattern("uuuu-MM-dd").withResolverStyle(ResolverStyle.STRICT);
 
     private static final String MOT_ANNULER = "annuler";
 
@@ -93,7 +89,7 @@ public class SaisieConsole {
                 return null;
             }
             try {
-                return LocalDate.parse(saisie, FORMAT_DATE);
+                return LocalDate.parse(saisie, Tache.FORMAT_DATE);
             } catch (DateTimeParseException e) {
                 System.out.println("Date invalide. Utilisez le format AAAA-MM-JJ avec une date réelle.");
                 LOG.warn("Saisie invalide refusée : échéance");
