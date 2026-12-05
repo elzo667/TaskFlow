@@ -298,7 +298,7 @@ public class ConsoleTaskFlow {
         String saisie = entree.lire("Nouvelle échéance (AAAA-MM-JJ) : ").trim();
         LocalDate date;
         try {
-            date = LocalDate.parse(saisie, SaisieConsole.FORMAT_DATE);
+            date = LocalDate.parse(saisie, Tache.FORMAT_DATE);
         } catch (DateTimeParseException e) {
             System.out.println("\nDate invalide. L'échéance actuelle est conservée.");
             LOG.warn("Saisie invalide refusée : échéance");
