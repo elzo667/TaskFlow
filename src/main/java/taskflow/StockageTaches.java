@@ -5,9 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.time.format.ResolverStyle;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -30,8 +28,6 @@ public class StockageTaches {
     private static final int IDX_PRIORITE = 2;
     private static final int IDX_ECHEANCE = 3;
     private static final int IDX_STATUT = 4;
-    private static final DateTimeFormatter FORMAT_DATE =
-            DateTimeFormatter.ofPattern("uuuu-MM-dd").withResolverStyle(ResolverStyle.STRICT);
 
     /** Signale un fichier de données mal formé. */
     public static class FormatInvalideException extends Exception {
@@ -112,7 +108,7 @@ public class StockageTaches {
             return null;
         }
         try {
-            return LocalDate.parse(texte, FORMAT_DATE);
+            return LocalDate.parse(texte, Tache.FORMAT_DATE);
         } catch (DateTimeParseException e) {
             throw new FormatInvalideException("ligne " + numero + " : échéance invalide");
         }
