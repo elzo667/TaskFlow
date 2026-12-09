@@ -1,9 +1,15 @@
 package taskflow;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.ResolverStyle;
 
 /** Une tâche gérée par TaskFlow. */
 public class Tache {
+    /** Format strict des dates (AAAA-MM-JJ), commun à la saisie et au stockage. */
+    public static final DateTimeFormatter FORMAT_DATE =
+            DateTimeFormatter.ofPattern("uuuu-MM-dd").withResolverStyle(ResolverStyle.STRICT);
+
     private final int id;
     private final String titre;
     private Priorite priorite;
