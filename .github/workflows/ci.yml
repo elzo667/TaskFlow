@@ -67,6 +67,24 @@ jobs:
           name: taskflow-jar
           path: target/
 
+      # La version vient du nom du JAR testé par build (taskflow-<version>.jar),
+      # donc du pom.xml : 1.2.0-SNAPSHOT pendant le développement, 1.2.0 à la livraison.
+      # Le nom du compte est mis en minuscules, comme l'exige ghcr.io.
+      - name: Déterminer le nom et la version de l'image
+        id: image
+        run: |
+          jars=(target/taskflow-*.jar)
+          if [ "${#jars[@]}" -ne 1 ] || [ ! -f "${jars[0]}" ]; then
+            echo "Un seul JAR taskflow-*.jar attendu dans target/, trouvé : ${jars[*]}"
+            exit 1
+          fi
+          version=$(basename "${jars[0]}" .jar)
+          version=${version#taskflow-}
+          compte=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          echo "nom=ghcr.io/${compte}/taskflow" >> "$GITHUB_OUTPUT"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "Image : ghcr.io/${compte}/taskflow, version ${version}"
+
       - name: Authentification à GitHub Container Registry
         uses: docker/login-action@v3
         with:
@@ -80,6 +98,6 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/elzo667/taskflow:${{ github.run_number }}
-            ghcr.io/elzo667/taskflow:${{ github.sha }}
-            ghcr.io/elzo667/taskflow:1.2.0
+            ${{ steps.image.outputs.nom }}:${{ github.run_number }}
+            ${{ steps.image.outputs.nom }}:${{ github.sha }}
+            ${{ steps.image.outputs.nom }}:${{ steps.image.outputs.version }}
