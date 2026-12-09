@@ -14,6 +14,8 @@ Chaque publication porte trois étiquettes traçables :
 
 L'étiquette `1.2.0` est stable et pointe vers la dernière image de la version 1.2.0.
 
+Depuis #140, l'étiquette de version n'est plus écrite dans le pipeline : le job `publier` la lit dans le nom du JAR testé par le job `build` (`taskflow-<version>.jar`), donc dans le `pom.xml`. Tant que le `pom.xml` est en `1.2.0-SNAPSHOT`, les nouvelles images portent l'étiquette `1.2.0-SNAPSHOT`. L'étiquette `1.2.0` est publiée à nouveau à la fusion du commit qui passe la version à `1.2.0` (#112). Avant cette fusion, l'image `1.2.0` déjà présente dans le registre a été construite à partir de la version `1.2.0-SNAPSHOT`.
+
 ## Installer une version publiée
 
 Sur un poste qui n'a que Docker :

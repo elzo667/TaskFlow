@@ -13,7 +13,7 @@ verification/
 
 # Sorties de build sauf le JAR shaded
 target/*
-!target/taskflow-1.2.0-SNAPSHOT.jar
+!target/taskflow-*.jar
 
 # Fichiers de données et exports locaux
 taches.txt
