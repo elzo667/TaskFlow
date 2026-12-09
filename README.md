@@ -1,10 +1,14 @@
 # TaskFlow
 
-Application Java en ligne de commande pour gérer une liste de tâches : ajout, affichage, priorité, échéance, statut, sauvegarde et rechargement, export Excel et journal.
+Application Java en ligne de commande pour gérer une liste de tâches : ajout, affichage, priorité, échéance, statut, sauvegarde et rechargement, export Excel, journal, et résumé envoyé au service de rapports.
 
-Projet réalisé dans le cadre du cours INF1763 — Mini-projet 1 (version 1.0.0) et mini-projet 2 (version 1.1.0).
+Projet réalisé dans le cadre du cours INF1763 — Mini-projet 1 (version 1.0.0), mini-projet 2 (version 1.1.0) et mini-projet 3 (version 1.2.0).
 
-**Télécharger la version 1.1.0** : [release v1.1.0](https://github.com/elzo667/TaskFlow/releases/tag/v1.1.0) (fichier `taskflow-1.1.0.jar`, à lancer avec `java -jar taskflow-1.1.0.jar`).
+**Version actuelle : 1.2.0.** Elle ajoute des tests automatisés, une configuration par environnement, une image Docker et un pipeline GitHub Actions qui teste chaque changement et publie l'image.
+
+**Documentation complète** : [docs/Documentation_TaskFlow.docx](docs/Documentation_TaskFlow.docx) (document Word : installation, architecture, tests, configuration, Docker, intégration continue, livraison et retour arrière, contribution).
+
+**Installer la version 1.2.0 avec Docker** : image `ghcr.io/elzo667/taskflow:1.2.0`, voir [docs/livraison.md](docs/livraison.md). La version précédente reste disponible : [release v1.1.0](https://github.com/elzo667/TaskFlow/releases/tag/v1.1.0) (fichier `taskflow-1.1.0.jar`).
 
 ## Équipe
 
@@ -16,6 +20,7 @@ Projet réalisé dans le cadre du cours INF1763 — Mini-projet 1 (version 1.0.0
 
 L'organisation de l'équipe, le backlog, la définition de terminé et les itérations sont décrits dans [docs/organisation.md](docs/organisation.md).
 Les vérifications manuelles sont consignées dans [docs/verification.md](docs/verification.md).
+La façon de contribuer (Issues, branches, commits, pull requests, conditions de fusion) est décrite dans [CONTRIBUTING.md](CONTRIBUTING.md).
 Le suivi du travail se fait dans le tableau GitHub Projects [TaskFlow - Suivi MP1](https://github.com/users/JJael/projects/1) (accès réservé à l'équipe et à l'enseignant).
 
 ## Fonctionnalités
@@ -29,35 +34,114 @@ Le suivi du travail se fait dans le tableau GitHub Projects [TaskFlow - Suivi MP
 7. **Afficher seulement les tâches à faire** : mêmes colonnes que l'option 2, avec le nombre de tâches à faire. Message explicite si la liste est vide ou si toutes les tâches sont terminées.
 8. **Rechercher une tâche par un mot du titre** : sans tenir compte des majuscules, mêmes colonnes que l'option 2, avec le nombre de résultats. Un mot vide est refusé. Message explicite si la liste est vide ou si aucune tâche ne correspond.
 9. **Exporter les tâches vers Excel** : crée un classeur `.xlsx` avec une ligne d'en-tête puis une ligne par tâche (voir « Export Excel »).
+10. **Envoyer le résumé au service de rapports** : nombre total de tâches, nombre de tâches à faire, terminées et en retard (échéance passée et tâche non terminée). L'envoi est simulé : TaskFlow affiche le résumé, l'adresse du service et la clé d'accès masquée (quatre premiers caractères suivis de `****`). Aucun appel réseau n'est fait.
 0. **Quitter** l'application.
 
 ## Prérequis
 
-- **JDK 17 ou plus récent** (`javac` et `java` accessibles dans le terminal). Le projet a été testé avec le **JDK 17** (Eclipse Temurin).
+- **JDK 17 ou plus récent** (`javac` et `java` accessibles dans le terminal). Le pipeline et l'image Docker utilisent Java 17 (Eclipse Temurin).
 - **Maven n'est pas à installer** : le Maven Wrapper (`mvnw`, `mvnw.cmd`) télécharge la bonne version au premier lancement.
-- Pour seulement utiliser TaskFlow, Java suffit : le JAR de la release contient toutes ses bibliothèques (SLF4J, Logback, Apache POI). Voir [docs/build.md](docs/build.md).
+- **Docker Desktop**, seulement pour lancer TaskFlow dans un conteneur (voir « Docker »).
+- **Git Bash** sous Windows : les commandes de ce fichier sont écrites pour Git Bash.
 
 Vérifier l'installation :
 
 ```bash
 java -version
 javac -version
+docker --version
 ```
 
 ## Compiler et exécuter
 
-Depuis la racine du dépôt (le dossier qui contient `README.md` et `pom.xml`) :
+Depuis la racine du dépôt (le dossier qui contient `README.md` et `pom.xml`), dans Git Bash :
 
 ```bash
 ./mvnw clean package
-java -jar target/taskflow-1.1.0.jar
+export RAPPORTS_CLE=<valeur de test>
+java -jar target/taskflow-1.2.0.jar
 ```
 
-Sous Windows (invite de commandes) : `mvnw.cmd clean package`. Pendant le développement, le JAR s'appelle `taskflow-1.1.0-SNAPSHOT.jar`.
+Pendant le développement, la version est `1.2.0-SNAPSHOT` et le JAR s'appelle `taskflow-1.2.0-SNAPSHOT.jar`. Sous Windows (invite de commandes) : `mvnw.cmd clean package`.
 
-`./mvnw clean package` produit dans `target/` (ignoré par Git) un JAR exécutable qui contient toutes les dépendances. Pour installer TaskFlow sur un poste qui n'a que Java, il suffit de copier ce fichier, ou celui de la [release](https://github.com/elzo667/TaskFlow/releases/tag/v1.1.0), et de lancer `java -jar taskflow-1.1.0.jar`.
+TaskFlow refuse de démarrer si la clé du service de rapports manque. Il affiche alors :
+
+```text
+Configuration invalide : La clé rapports.cle est absente ou vide. Définissez la variable d'environnement RAPPORTS_CLE.
+```
+
+La valeur de test de la clé est transmise à part à l'équipe et à l'enseignant ; elle n'est pas écrite dans la documentation.
+
+`./mvnw clean package` lance aussi les tests, puis produit dans `target/` (ignoré par Git) un JAR exécutable qui contient toutes les dépendances (SLF4J, Logback, Apache POI). Voir [docs/build.md](docs/build.md).
 
 Sous Windows, si les accents s'affichent mal dans la console, exécuter `chcp 65001` avant de lancer l'application.
+
+## Configuration
+
+Le même JAR fonctionne dans tous les environnements : on ne recompile jamais pour changer d'environnement. L'environnement est choisi par la variable `APP_ENV` : `dev` (par défaut), `test` ou `prod`.
+
+| Clé | Variable d'environnement | Valeur par défaut | Rôle |
+|---|---|---|---|
+| `taskflow.donnees` | `TASKFLOW_DONNEES` | `taches.txt` | Fichier de données |
+| `taskflow.exports` | `TASKFLOW_EXPORTS` | `exports` | Dossier des classeurs Excel |
+| `rapports.url` | `RAPPORTS_URL` | dépend de l'environnement | Adresse du service de rapports |
+| `rapports.cle` | `RAPPORTS_CLE` | aucune (secret, obligatoire) | Clé d'accès au service de rapports |
+
+Les valeurs sont lues dans cet ordre, la plus forte en premier :
+
+1. paramètre `-D` sur la ligne de commande (exemple : `java -Drapports.url=http://... -jar ...`) ;
+2. variable d'environnement ;
+3. fichier de l'environnement, `src/main/resources/application-<env>.properties` ;
+4. fichier de base, `src/main/resources/application.properties`.
+
+Un environnement inconnu arrête TaskFlow au démarrage avec le message `Environnement inconnu : <valeur>. Définissez APP_ENV parmi dev, test, prod.`
+
+Le fichier `.env.example` liste les variables attendues, sans valeur secrète. Pour créer son propre `.env` (ignoré par Git) et le charger dans Git Bash :
+
+```bash
+cp .env.example .env
+# ouvrir .env et renseigner RAPPORTS_CLE
+set -a; source .env; set +a
+java -jar target/taskflow-1.2.0.jar
+```
+
+`java -jar` ne lit pas le fichier `.env` tout seul : il faut le charger dans le terminal comme ci-dessus, ou le passer à Docker avec `--env-file`. La ligne `RAPPORTS_URL` de `.env.example` remplace l'adresse du fichier de l'environnement : pour utiliser l'adresse de `test` ou de `prod`, mettre cette ligne en commentaire dans `.env`.
+
+## Docker
+
+Depuis la racine du dépôt, dans Git Bash :
+
+```bash
+./mvnw clean package
+docker build -t taskflow:1.2.0 .
+docker run -it --rm --env-file .env taskflow:1.2.0
+```
+
+Avec Docker Compose (volume nommé pour les données, dossier `exports/` monté sur le poste) :
+
+```bash
+docker compose run --rm taskflow
+docker compose down -v
+```
+
+Sous Windows avec Git Bash, exécuter `export MSYS_NO_PATHCONV=1` avant les commandes `docker run` qui montent un dossier, et écrire le chemin du dossier avec `$(pwd -W)`. Le détail (volume des données, récupération des exports, ménage) est dans [docs/docker.md](docs/docker.md).
+
+## Tests et couverture
+
+```bash
+./mvnw verify
+```
+
+Cette commande compile, lance les tests JUnit (`src/test/java`) et produit le rapport de couverture JaCoCo dans `target/site/jacoco/index.html`, à ouvrir dans un navigateur. Le 2026-12-09, sur `main`, 70 tests réussissent, répartis dans 7 classes de test.
+
+## Intégration continue et livraison
+
+Le pipeline `.github/workflows/ci.yml` se lance à chaque pull request et à chaque push sur `main` :
+
+- le job `build` compile, lance les tests, rejoue les scénarios de vérification et publie le JAR et le rapport de couverture en artefacts ;
+- sur `main` seulement, et seulement si `build` a réussi, le job `publier` construit l'image Docker à partir du JAR testé et la publie dans GitHub Container Registry (`ghcr.io/elzo667/taskflow`), avec le numéro du run, l'identifiant du commit et la version comme étiquettes.
+
+La branche `main` est protégée : une pull request et la réussite du job `build` sont obligatoires avant toute fusion. Voir [docs/ci.md](docs/ci.md) pour le pipeline et [docs/livraison.md](docs/livraison.md) pour installer une version publiée et revenir à la précédente.
 
 ## Exemple d'utilisation
 
@@ -76,6 +160,7 @@ L'application démarre avec une liste vide.
 7. Afficher seulement les tâches à faire
 8. Rechercher une tâche par un mot du titre
 9. Exporter les tâches vers Excel
+10. Envoyer le résumé au service de rapports
 0. Quitter
 
 Votre choix : 1
@@ -122,7 +207,7 @@ Fermeture de TaskFlow. À bientôt.
 
 ### Emplacement
 
-Le fichier s'appelle **`taches.txt`**. Il est créé **dans le dossier courant**, c'est-à-dire le dossier depuis lequel la commande `java` est lancée (normalement la racine du dépôt). Il est ignoré par Git (`.gitignore`).
+Par défaut, le fichier s'appelle **`taches.txt`**. Il est créé **dans le dossier courant**, c'est-à-dire le dossier depuis lequel la commande `java` est lancée (normalement la racine du dépôt). Il est ignoré par Git (`.gitignore`). Un autre chemin peut être choisi avec la variable `TASKFLOW_DONNEES` (voir « Configuration ») ; dans Docker, c'est ce qui permet d'écrire le fichier dans un volume.
 
 ### Format
 
@@ -147,17 +232,17 @@ TASKFLOW-V1
 2→Mettre à jour le guide utilisateur→BASSE→→A_FAIRE
 ```
 
-Compatibilité : la version 1.1.0 utilise le même format. Un fichier sauvegardé par la version 1.0.0 est rechargé sans perte (exemple : [verification/donnees/v1.0.0-taches.txt](verification/donnees/v1.0.0-taches.txt)).
+Compatibilité : les versions 1.1.0 et 1.2.0 utilisent le même format. Un fichier sauvegardé par la version 1.0.0 est rechargé sans perte (exemple : [verification/donnees/v1.0.0-taches.txt](verification/donnees/v1.0.0-taches.txt)).
 
 ## Export Excel
 
 Option **9** du menu, avec la bibliothèque Apache POI.
 
 - **Nom du fichier** : saisi par l'utilisateur. Avec Entrée seule, le fichier s'appelle `export-taches.xlsx`. L'extension `.xlsx` est ajoutée si elle manque.
-- **Emplacement** : relatif au dossier courant (le même que `taches.txt`), sauf si l'utilisateur saisit un chemin.
+- **Emplacement** : dans le dossier des exports, `exports/` par défaut (relatif au dossier courant, ignoré par Git). Le dossier est créé s'il n'existe pas. Un autre dossier peut être choisi avec la variable `TASKFLOW_EXPORTS`.
 - **Contenu** : une feuille « Tâches », une ligne d'en-tête (Identifiant, Titre, Priorité, Échéance, Statut), puis une ligne par tâche. Une tâche sans échéance laisse la cellule Échéance vide. L'échéance est écrite sous forme de texte `AAAA-MM-JJ`.
 - **Liste vide** : le classeur est créé avec la ligne d'en-tête seulement, et un message l'indique.
-- **Échec** (dossier inexistant, fichier ouvert dans Excel sous Windows) : un message l'explique, aucun succès n'est annoncé, l'erreur est écrite dans le journal et un fichier existant n'est pas modifié.
+- **Échec** (dossier impossible à créer, fichier ouvert dans Excel sous Windows) : un message l'explique, aucun succès n'est annoncé, l'erreur est écrite dans le journal et un fichier existant n'est pas modifié.
 - Les fichiers `.xlsx` sont ignorés par Git.
 
 ## Journal
@@ -187,7 +272,9 @@ Le journal ne s'affiche pas dans la console. Il contient les identifiants des t�
 ## Limites et anomalies connues
 
 - Pas de sauvegarde automatique : il faut utiliser l'option 6 avant de quitter.
-- Le fichier `taches.txt` dépend du dossier depuis lequel l'application est lancée : la lancer depuis un autre dossier fait démarrer avec une autre liste.
+- Avec la valeur par défaut, le fichier `taches.txt` dépend du dossier depuis lequel l'application est lancée : la lancer depuis un autre dossier fait démarrer avec une autre liste. `TASKFLOW_DONNEES` permet de fixer un chemin.
+- L'envoi du résumé (option 10) est simulé : aucun rapport n'arrive réellement au service de rapports.
+- `java -jar` ne lit pas le fichier `.env` : les variables doivent être chargées dans le terminal (voir « Configuration »).
 - La sauvegarde réécrit directement `taches.txt` : si l'écriture est interrompue en cours de route, le fichier peut être incomplet.
 - Une tabulation dans un titre est remplacée par une espace (la tabulation sert de séparateur dans le fichier).
 - Il n'est pas possible de supprimer une tâche ni de modifier son titre (hors du périmètre du mini-projet 1).
@@ -199,11 +286,11 @@ Le journal ne s'affiche pas dans la console. Il contient les identifiants des t�
 
 ## Vérification
 
-Les scénarios de `verification/scenarios/` rejouent des saisies clavier et comparent la sortie aux références de la v1.0.0 (`verification/references/`). Depuis l'ajout de l'export ([#71](https://github.com/elzo667/TaskFlow/pull/71)), les références contiennent en plus la ligne `9. Exporter les tâches vers Excel` du menu ; rien d'autre n'a changé. Chaque scénario part d'un état connu : fichier absent, ou copie d'un fichier de `verification/donnees/`.
+Les scénarios de `verification/scenarios/` rejouent des saisies clavier et comparent la sortie aux références de la v1.0.0 (`verification/references/`). Depuis l'ajout de l'export ([#71](https://github.com/elzo667/TaskFlow/pull/71)), les références contiennent en plus la ligne `9. Exporter les tâches vers Excel` du menu, et depuis la version 1.2.0 la ligne `10. Envoyer le résumé au service de rapports`. Le scénario 14 vérifie le résumé. Chaque scénario part d'un état connu : fichier absent, ou copie d'un fichier de `verification/donnees/`.
 
     ./mvnw clean package
     ./verification/rejouer.sh
 
 Le script utilise le JAR de `target/`. Pour rejouer une autre version, définir `TASKFLOW_CMD` (voir l'en-tête du script).
 
-Résultat attendu : `13/13 scénarios identiques aux références`, aucune ligne `FAIL`. À utiliser après chaque refactoring.
+Résultat attendu : `14/14 scénarios identiques aux références.`, aucune ligne `FAIL`. Le pipeline lance ce script à chaque pull request.
