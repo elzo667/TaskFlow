@@ -32,11 +32,11 @@ Sur un poste qui n'a que Docker :
 
 Pour revenir à une version antérieure, il suffit de changer l'étiquette dans la commande `docker run`. Les données sont conservées dans le volume `taskflow-donnees`, donc elles ne sont pas perdues.
 
-    docker pull ghcr.io/elzo667/taskflow:12
+    docker pull ghcr.io/elzo667/taskflow:13
     docker run -it --rm \
       --env-file .env \
       -e TASKFLOW_DONNEES=/donnees/taches.txt \
       -v taskflow-donnees:/donnees \
-      ghcr.io/elzo667/taskflow:12
+      ghcr.io/elzo667/taskflow:13
 
 Aucune recompilation n'est nécessaire : on change simplement l'étiquette de l'image.

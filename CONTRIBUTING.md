@@ -17,15 +17,15 @@ Ce document décrit comment l'équipe propose, relit et intègre un changement. 
 7. La pull request est fusionnée après au moins une approbation d'un autre membre.
 8. L'Issue est fermée et la carte passe dans « Terminé » si la définition de terminé est respectée.
 
-Aucun commit direct sur `main` et jamais de `git push --force` sur une branche partagée. Le dépôt étant privé, GitHub n'applique pas de règle de protection de branche : cette règle est une convention de l'équipe.
+Aucun commit direct sur `main` et jamais de `git push --force` sur une branche partagée. La branche `main` est protégée : une pull request et la réussite du job `build` sont obligatoires avant toute fusion (voir [docs/ci.md](docs/ci.md)).
 
 ## Avant d'ouvrir une pull request
 
 Depuis la racine du dépôt :
 
 ```
-javac -encoding UTF-8 -d out taskflow/*.java
-java -cp out taskflow.Main
+./mvnw clean verify
+./verification/rejouer.sh
 ```
 
 Exécuter ensuite les scénarios concernés de [docs/verification.md](docs/verification.md).
